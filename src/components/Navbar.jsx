@@ -27,7 +27,7 @@ export default function Navbar() {
   const navigate = useNavigate()
   const unreadCount = useNotificationPolling({ enabled: Boolean(user) })
 
-  function handleLogout() {
+  function handleLogout() { 
     logout()
     setOpen(false)
     navigate('/')
