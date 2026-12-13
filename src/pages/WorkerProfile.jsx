@@ -108,7 +108,7 @@ export default function WorkerProfile() {
             <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-roz-orange to-roz-blue text-4xl font-extrabold text-white">
               {worker.name?.charAt(0).toUpperCase() || '?'}
             </div>
-            <h1 className="mt-4 text-2xl font-extrabold text-slate-900">{worker.name}</h1>
+            <h1 className="mt-4 text-2xl font-extrabold text-slate-900 dark:text-slate-100">{worker.name}</h1>
             <div className="mt-2 flex items-center justify-center">
               <RatingStars value={worker.avgRating || worker.rating} />
               <span className="ml-1 text-xs text-slate-400">
@@ -132,7 +132,7 @@ export default function WorkerProfile() {
                 <p className="flex items-start gap-2 rounded-xl bg-orange-50 px-3 py-2.5">
                   <HardHat className="mt-0.5 h-4 w-4 shrink-0 text-roz-orange" />
                   <span>
-                    <span className="font-bold text-slate-800">काम करना चाहता है: </span>
+                    <span className="font-bold text-slate-800 dark:text-slate-100">काम करना चाहता है: </span>
                     {desiredWork}
                   </span>
                 </p>
@@ -204,7 +204,7 @@ export default function WorkerProfile() {
             <h2 className="text-sm font-bold uppercase tracking-wide text-slate-400">
               मेरे बारे में
             </h2>
-            <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+            <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700 dark:text-slate-200">
               {worker.bio || worker.about || 'प्रोफ़ाइल विवरण जल्द ही उपलब्ध होगा।'}
             </p>
           </div>
@@ -221,7 +221,7 @@ export default function WorkerProfile() {
                 {reviews.map((r) => (
                   <li key={r._id} className="border-b border-slate-100 pb-4 last:border-0">
                     <div className="flex items-center justify-between">
-                      <p className="text-sm font-bold text-slate-800">
+                      <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
                         {r.reviewer?.name || r.from?.name || 'ग्राहक'}
                       </p>
                       <span className="text-xs text-slate-400">{timeAgo(r.createdAt)}</span>

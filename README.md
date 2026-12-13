@@ -1,16 +1,23 @@
-# React + Vite
+# RozWork
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+RozWork is a React/Vite frontend with an Express API backed by MongoDB Atlas.
+The backend accepts remote MongoDB URIs only; local MongoDB is not used.
 
-Currently, two official plugins are available:
+## Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install frontend dependencies with `npm install`.
+2. Install API dependencies with `npm install --prefix server`.
+3. Copy `server/.env.example` to `server/.env` and configure the remote `MONGO_URI`,
+   `JWT_SECRET`, and admin credentials. Keep secrets in the ignored `.env` file.
+4. Start the frontend and API with `npm run dev`.
 
-## React Compiler
+The frontend runs at `http://localhost:5173` and the API at `http://localhost:5000`.
+`GET /api/health` checks that the API process is alive; `GET /api/ready` reports
+whether the remote database is connected. API requests return `503` until Atlas is
+reachable.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Checks
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Frontend production build: `npm run build`
+- Backend unit tests (no local database required): `npm --prefix server run test:unit`
+- Backend lint: `npx oxlint server/src server/test`

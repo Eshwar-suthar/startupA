@@ -21,7 +21,7 @@ export default function Logo({ className = 'h-8 w-8' }) {
           <path d="M3 20h18" />
         </svg>
       </span>
-      <span className="text-xl font-extrabold tracking-tight text-slate-900">
+      <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
         Roz<span className="text-roz-orange">Work</span>
       </span>
     </Link>

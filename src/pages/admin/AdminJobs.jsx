@@ -68,7 +68,7 @@ export default function AdminJobs() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold text-slate-900">काम प्रबंधन</h1>
+      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">काम प्रबंधन</h1>
 
       {loading ? (
         <RowSkeleton count={10} />
@@ -94,7 +94,7 @@ export default function AdminJobs() {
                 return (
                   <tr key={j._id} className="hover:bg-slate-50">
                     <td className="px-4 py-3">
-                      <p className="font-bold text-slate-800">{j.title}</p>
+                      <p className="font-bold text-slate-800 dark:text-slate-100">{j.title}</p>
                       <p className="text-xs text-slate-400">
                         {j.employer?.name || '—'} · {formatDate(j.createdAt)}
                       </p>

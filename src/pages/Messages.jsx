@@ -37,14 +37,14 @@ export default function Messages() {
   }
 
   return (
-    <div className="grid h-[calc(100vh-5rem)] grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[320px_1fr]">
+    <div className="grid h-[calc(100dvh-8rem)] grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 lg:grid-cols-[320px_1fr]">
       <aside
-        className={`flex flex-col border-r border-slate-200 ${
+        className={`flex flex-col border-r border-slate-200 dark:border-slate-800 ${
           userId ? 'hidden lg:flex' : 'flex'
         }`}
       >
-        <div className="flex items-center justify-between border-b border-slate-200 p-4">
-          <h1 className="text-lg font-extrabold text-slate-900">संदेश</h1>
+        <div className="flex items-center justify-between border-b border-slate-200 p-4 dark:border-slate-800">
+          <h1 className="text-lg font-extrabold text-slate-900 dark:text-slate-100">संदेश</h1>
           <button type="button" onClick={load} className="btn-ghost btn-sm" aria-label="रिफ्रेश">
             <RefreshCw className="h-4 w-4" />
           </button>
@@ -59,7 +59,7 @@ export default function Messages() {
               <ErrorState message={error} onRetry={load} />
             </div>
           ) : conversations.length ? (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800">
               {conversations.map((c) => {
                 const other = otherParticipant(c)
                 const active = userId === other?._id
@@ -68,8 +68,8 @@ export default function Messages() {
                     <button
                       type="button"
                       onClick={() => navigate(`/messages/${other?._id}`)}
-                      className={`flex w-full items-center gap-3 p-4 text-left transition-colors hover:bg-slate-50 ${
-                        active ? 'bg-orange-50/60' : ''
+                      className={`flex w-full items-center gap-3 p-4 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800 ${
+                        active ? 'bg-orange-50/60 dark:bg-orange-950/40' : ''
                       }`}
                     >
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-roz-orange to-roz-blue text-sm font-extrabold text-white">
@@ -77,10 +77,10 @@ export default function Messages() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="truncate text-sm font-bold text-slate-800">
+                          <p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">
                             {other?.name || 'संपर्क'}
                           </p>
-                          <span className="shrink-0 text-[10px] text-slate-400">
+                          <span className="shrink-0 text-[10px] text-slate-400 dark:text-slate-500">
                             {timeAgo(c.lastMessage?.createdAt || c.updatedAt || c.createdAt)}
                           </span>
                         </div>
@@ -89,7 +89,7 @@ export default function Messages() {
                             {c.unreadCount} नए
                           </span>
                         ) : null}
-                        <p className="truncate text-xs text-slate-500">
+                        <p className="truncate text-xs text-slate-500 dark:text-slate-400">
                           {c.lastMessage?.text || c.lastMessage || 'कोई संदेश नहीं'}
                         </p>
                       </div>
@@ -110,7 +110,7 @@ export default function Messages() {
         </div>
       </aside>
 
-      <section className={userId ? 'flex' : 'hidden lg:flex'}>
+      <section className={userId ? 'flex min-w-0' : 'hidden min-w-0 lg:flex'}>
         {userId ? (
           <ChatWindow
             key={userId}

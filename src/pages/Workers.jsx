@@ -54,7 +54,7 @@ export default function Workers() {
 
   return (
     <div className="container-x py-8 sm:py-10">
-      <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">मज़दूर खोजें</h1>
+      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 sm:text-3xl">मज़दूर खोजें</h1>
       <p className="mt-1 text-sm text-slate-500">
         अपने काम के लिए भरोसेमंद और अनुभवी मज़दूर ढूंढें।
       </p>

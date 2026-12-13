@@ -10,7 +10,6 @@ import {
   Settings,
   LogOut,
   Menu,
-  X,
   Coins,
 } from 'lucide-react'
 import { useState } from 'react'
@@ -144,14 +143,6 @@ export default function DashboardLayout() {
           </h1>
           <div className="ml-auto flex items-center gap-2">
             <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => setOpen(!open)}
-              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:hidden"
-              aria-label="मेनू"
-            >
-              {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
           </div>
         </header>
         <main className="p-4 sm:p-6 lg:p-8">

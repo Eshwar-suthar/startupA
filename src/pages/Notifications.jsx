@@ -36,7 +36,7 @@ function BookingDetails({ booking, role, busy, onAction }) {
         {st ? <span className={`badge ${st.cls}`}>{st.label}</span> : null}
         {other?.name ? (
           <span className="text-xs text-slate-500">
-            {role === 'employer' ? 'मज़दूर' : 'नियोक्ता'}: <strong className="text-slate-700">{other.name}</strong>
+            {role === 'employer' ? 'मज़दूर' : 'नियोक्ता'}: <strong className="text-slate-700 dark:text-slate-200">{other.name}</strong>
           </span>
         ) : null}
       </div>
@@ -176,7 +176,7 @@ export default function Notifications() {
   return (
     <div className="max-w-3xl space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-extrabold text-slate-900">सूचनाएं</h1>
+        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">सूचनाएं</h1>
         <div className="flex gap-2">
           <button type="button" onClick={load} className="btn-ghost btn-sm" aria-label="रिफ्रेश">
             <RefreshCw className="h-4 w-4" />
@@ -212,7 +212,7 @@ export default function Notifications() {
                   <Bell className="h-5 w-5" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-slate-800">
+                  <span className="block text-sm font-semibold text-slate-800 dark:text-slate-100">
                     {n.title || n.message || 'सूचना'}
                   </span>
                   {n.title && n.message ? (

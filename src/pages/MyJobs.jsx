@@ -99,7 +99,7 @@ export default function MyJobs() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-extrabold text-slate-900">मेरे काम</h1>
+        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">मेरे काम</h1>
         <Link to="/jobs/new" className="btn-primary">
           <Plus className="h-4 w-4" /> नया काम पोस्ट करें
         </Link>
@@ -119,7 +119,7 @@ export default function MyJobs() {
               <div key={j._id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Link to={`/jobs/${j._id}`} className="font-bold text-slate-800 hover:text-roz-orange">
+                    <Link to={`/jobs/${j._id}`} className="font-bold text-slate-800 dark:text-slate-100 hover:text-roz-orange">
                       {j.title}
                     </Link>
                     <span className={`badge ${st.cls}`}>{st.label}</span>
@@ -189,7 +189,7 @@ export default function MyJobs() {
                 <li key={a._id} className="rounded-xl border border-slate-100 p-4">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <p className="font-bold text-slate-800">{a.worker?.name || 'मज़दूर'}</p>
+                      <p className="font-bold text-slate-800 dark:text-slate-100">{a.worker?.name || 'मज़दूर'}</p>
                       <p className="text-xs text-slate-500">
                         {a.worker?.city ? `${a.worker.city} · ` : ''}
                         {/* The applications API never exposes contact details, so the
@@ -218,7 +218,7 @@ export default function MyJobs() {
 
                   {booking ? (
                     <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-600">
-                      <span className="font-bold text-slate-700">बुकिंग:</span>
+                      <span className="font-bold text-slate-700 dark:text-slate-200">बुकिंग:</span>
                       <span className={`badge ${bSt?.cls || 'bg-slate-100 text-slate-600'}`}>
                         {bSt?.label || booking.status}
                       </span>

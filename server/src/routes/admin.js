@@ -2,25 +2,16 @@ import { Router } from 'express';
 import { body } from 'express-validator';
 import {
   getStats,
-  getCharts,
-  getCoinSummary,
   listUsers,
   updateUser,
-  getPopularLocations,
   listJobs,
   updateJob,
   listApplications,
-  getApplicationById,
   listBookings,
-  listPayments,
-  listTransactions,
-  adjustCoins,
+  listCategories,
   createCategory,
   updateCategory,
   deleteCategory,
-  listReports,
-  updateReport,
-  broadcastNotify,
   getSettings,
   updateSettings,
 } from '../controllers/adminController.js';
@@ -35,11 +26,9 @@ router.use(protect, roleOf('admin'));
 
 // ---- Dashboard ----
 router.get('/stats', getStats);
-router.get('/charts', getCharts);
 
-// ---- Users / jobs ----
+// ---- Users ----
 router.get('/users', listUsers);
-router.get('/locations', getPopularLocations);
 router.put(
   '/users/:id',
   validate([
@@ -49,6 +38,7 @@ router.put(
   updateUser
 );
 
+// ---- Jobs ----
 router.get('/jobs', listJobs);
 router.put(
   '/jobs/:id',
@@ -58,9 +48,8 @@ router.put(
   updateJob
 );
 
-// ---- Applications / bookings / payments ----
+// ---- Applications / bookings ----
 router.get('/applications', listApplications);
-router.get('/applications/:id', getApplicationById);
 router.put(
   '/applications/:id',
   validate([
@@ -69,11 +58,8 @@ router.put(
   moderateApplication
 );
 router.get('/bookings', listBookings);
-router.get('/payments', listPayments);
-router.get('/transactions', listTransactions);
-router.get('/coins/summary', getCoinSummary);
 
-// ---- Coin requests (manual top-up verification) ----
+// ---- Coin purchase requests ----
 router.get('/coin-requests', listRequests);
 router.put(
   '/coin-requests/:id',
@@ -84,46 +70,29 @@ router.put(
   reviewRequest
 );
 
-// ---- Coin adjustment (transaction-recorded) ----
-router.post(
-  '/coins/adjust',
-  validate([
-    body('userId').notEmpty().withMessage('userId आवश्यक है।'),
-    body('amount').isInt().withMessage('राशि पूर्णांक होनी चाहिए।'),
-    body('reason').optional().isString().withMessage('कारण सही नहीं है।'),
-  ]),
-  adjustCoins
-);
-
 // ---- Categories ----
+router.get('/categories', listCategories);
 router.post(
   '/categories',
-  validate([body('name').trim().notEmpty().withMessage('श्रेणी का नाम आवश्यक है।')]),
+  validate([
+    body('name').isString().withMessage('श्रेणी का नाम सही नहीं है।').bail().trim().notEmpty().withMessage('श्रेणी का नाम आवश्यक है।'),
+    body('description').optional().isString().withMessage('विवरण सही नहीं है।'),
+    body('icon').optional().isString().withMessage('आइकन सही नहीं है।'),
+  ]),
   createCategory
 );
-router.put('/categories/:id', updateCategory);
-router.delete('/categories/:id', deleteCategory);
-
-// ---- Reports ----
-router.get('/reports', listReports);
 router.put(
-  '/reports/:id',
+  '/categories/:id',
   validate([
-    body('status').optional().isIn(['open', 'investigated', 'closed']).withMessage('स्टेटस सही नहीं है।'),
+    body('name').optional().isString().withMessage('श्रेणी का नाम सही नहीं है।').bail().trim().notEmpty().withMessage('श्रेणी का नाम आवश्यक है।'),
+    body('description').optional().isString().withMessage('विवरण सही नहीं है।'),
+    body('icon').optional().isString().withMessage('आइकन सही नहीं है।'),
+    body('active').optional().isBoolean().withMessage('स्थिति सही नहीं है।'),
+    body('sortOrder').optional().isInt({ min: 0 }).withMessage('क्रम सही नहीं है।'),
   ]),
-  updateReport
+  updateCategory
 );
-
-// ---- Notifications ----
-router.post(
-  '/notify',
-  validate([
-    body('title').trim().notEmpty().withMessage('शीर्षक आवश्यक है।'),
-    body('message').trim().notEmpty().withMessage('संदेश आवश्यक है।'),
-    body('role').optional().isIn(['worker', 'employer']).withMessage('भूमिका सही नहीं है।'),
-  ]),
-  broadcastNotify
-);
+router.delete('/categories/:id', deleteCategory);
 
 // ---- Settings ----
 router.get('/settings', getSettings);

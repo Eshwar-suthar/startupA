@@ -42,15 +42,9 @@ const AdminUsers = lazy(() => import('./pages/admin/AdminUsers.jsx'))
 const AdminJobs = lazy(() => import('./pages/admin/AdminJobs.jsx'))
 const AdminApplications = lazy(() => import('./pages/admin/AdminApplications.jsx'))
 const AdminBookings = lazy(() => import('./pages/admin/AdminBookings.jsx'))
-const AdminPayments = lazy(() => import('./pages/admin/AdminPayments.jsx'))
-const AdminRevenue = lazy(() => import('./pages/admin/AdminRevenue.jsx'))
-const AdminRozCoins = lazy(() => import('./pages/admin/AdminRozCoins.jsx'))
 const AdminCoinRequests = lazy(() => import('./pages/admin/AdminCoinRequests.jsx'))
-const AdminReports = lazy(() => import('./pages/admin/AdminReports.jsx'))
 const AdminCategories = lazy(() => import('./pages/admin/AdminCategories.jsx'))
-const AdminNotifications = lazy(() => import('./pages/admin/AdminNotifications.jsx'))
 const AdminSettings = lazy(() => import('./pages/admin/AdminSettings.jsx'))
-const AdminLocations = lazy(() => import('./pages/admin/AdminLocations.jsx'))
 
 const withSuspense = (el) => <Suspense fallback={<FullPageSpinner />}>{el}</Suspense>
 
@@ -113,14 +107,8 @@ export default function App() {
           <Route path="admin/jobs" element={withSuspense(<AdminJobs />)} />
           <Route path="admin/applications" element={withSuspense(<AdminApplications />)} />
           <Route path="admin/bookings" element={withSuspense(<AdminBookings />)} />
-          <Route path="admin/payments" element={withSuspense(<AdminPayments />)} />
-          <Route path="admin/revenue" element={withSuspense(<AdminRevenue />)} />
-          <Route path="admin/rozcoins" element={withSuspense(<AdminRozCoins />)} />
           <Route path="admin/coin-requests" element={withSuspense(<AdminCoinRequests />)} />
-          <Route path="admin/reports" element={withSuspense(<AdminReports />)} />
           <Route path="admin/categories" element={withSuspense(<AdminCategories />)} />
-          <Route path="admin/notifications" element={withSuspense(<AdminNotifications />)} />
-          <Route path="admin/locations" element={withSuspense(<AdminLocations />)} />
           <Route path="admin/settings" element={withSuspense(<AdminSettings />)} />
         </Route>
 

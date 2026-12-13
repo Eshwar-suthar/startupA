@@ -30,7 +30,7 @@ export default function Help() {
 
   return (
     <div className="container-x py-10 sm:py-14">
-      <h1 className="text-3xl font-extrabold text-slate-900">मदद केंद्र</h1>
+      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100">मदद केंद्र</h1>
       <p className="mt-2 text-slate-600">अक्सर पूछे जाने वाले सवाल और सुरक्षा दिशा-निर्देश।</p>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -43,7 +43,7 @@ export default function Help() {
                   onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
                   className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left"
                 >
-                  <span className="font-semibold text-slate-800">{f.q}</span>
+                  <span className="font-semibold text-slate-800 dark:text-slate-100">{f.q}</span>
                   <ChevronDown
                     className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${
                       openFaq === i ? 'rotate-180' : ''

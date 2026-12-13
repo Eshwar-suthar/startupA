@@ -8,6 +8,11 @@ const categorySchema = new mongoose.Schema(
       unique: true,
       trim: true,
     },
+    description: {
+      type: String,
+      default: '',
+      trim: true,
+    },
     icon: {
       type: String,
       default: '',

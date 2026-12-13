@@ -1,18 +1,14 @@
 {
   "name": "rozwork-server",
   "version": "1.0.0",
-  "description": "RozWork - local work & job marketplace backend API",
+  "description": "RozWork - backend API (MongoDB Atlas / remote MongoDB)",
   "type": "module",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "seed": "node src/seed.js",
-    "test:e2e": "node test/e2e.mjs",
-    "test:regression": "node test/regression.mjs",
-    "test:ratelimit": "node test/rateLimit.mjs",
-    "test:bookings": "node test/bookings.mjs",
-    "test": "node test/e2e.mjs && node test/regression.mjs && node test/bookings.mjs && node test/rateLimit.mjs"
+    "test:unit": "node --test test/*.test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -25,10 +21,6 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.6.0",
     "morgan": "^1.10.0",
-    "nanoid": "^5.0.7",
-    "razorpay": "^2.9.4"
-  },
-  "devDependencies": {
-    "mongodb-memory-server": "^11.2.0"
+    "nanoid": "^5.0.7"
   }
 }

@@ -74,7 +74,7 @@ export default function EmployerJobs() {
             </div>
           )}
           <div>
-            <h1 className="text-xl font-extrabold text-slate-900">{employer?.name || 'नियोक्ता'}</h1>
+            <h1 className="text-xl font-extrabold text-slate-900 dark:text-slate-100">{employer?.name || 'नियोक्ता'}</h1>
             {employer?.companyName ? (
               <p className="flex items-center gap-1.5 text-sm text-slate-500">
                 <Building2 className="h-4 w-4 text-roz-blue" /> {employer.companyName}
@@ -90,7 +90,7 @@ export default function EmployerJobs() {
         {employer?.bio ? <p className="mt-4 text-sm text-slate-600">{employer.bio}</p> : null}
       </div>
 
-      <h2 className="mt-8 text-lg font-bold text-slate-900">
+      <h2 className="mt-8 text-lg font-bold text-slate-900 dark:text-slate-100">
         उपलब्ध काम <span className="text-sm font-medium text-slate-400">({jobs.length})</span>
       </h2>
 
@@ -106,7 +106,7 @@ export default function EmployerJobs() {
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {jobs.map((j) => (
             <div key={j._id} className="card flex flex-col p-5">
-              <p className="font-bold text-slate-900">{j.title}</p>
+              <p className="font-bold text-slate-900 dark:text-slate-100">{j.title}</p>
               {j.category?.name ? (
                 <span className="badge mt-2 w-fit bg-orange-50 text-roz-orange dark:bg-orange-950">{j.category.name}</span>
               ) : null}

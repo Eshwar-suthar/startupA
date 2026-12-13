@@ -125,7 +125,7 @@ export default function Profile() {
             {(form.name || user?.name || '?').charAt(0).toUpperCase()}
           </div>
           <div>
-            <h1 className="text-xl font-extrabold text-slate-900">{form.name}</h1>
+            <h1 className="text-xl font-extrabold text-slate-900 dark:text-slate-100">{form.name}</h1>
             <p className="text-sm text-slate-500">
               {isWorker ? 'मज़दूर प्रोफ़ाइल' : 'नियोक्ता प्रोफ़ाइल'}
             </p>
@@ -136,7 +136,7 @@ export default function Profile() {
       {isEmployer ? (
         <div className="card p-6">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
               <CalendarCheck className="h-5 w-5 text-roz-orange" /> मेरी बुकिंग्स
             </h2>
             <Link to="/my-bookings" className="btn-ghost btn-sm">
@@ -157,7 +157,7 @@ export default function Profile() {
                           {(b.worker?.name || '?').charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">
-                          <p className="font-semibold text-slate-800">{b.worker?.name || 'मज़दूर'}</p>
+                          <p className="font-semibold text-slate-800 dark:text-slate-100">{b.worker?.name || 'मज़दूर'}</p>
                           <p className="truncate text-xs text-slate-400">
                             {b.job?.title || ''} {b.job?.title && b.status ? '·' : ''} {timeAgo(b.createdAt)}
                           </p>
@@ -180,7 +180,7 @@ export default function Profile() {
       ) : null}
 
       <form onSubmit={handleSubmit} className="card space-y-5 p-6">
-        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
           <UserCircle className="h-5 w-5 text-roz-orange" /> मूल जानकारी
         </h2>
 
@@ -231,7 +231,7 @@ export default function Profile() {
 
         {isWorker ? (
           <>
-            <h2 className="flex items-center gap-2 pt-2 text-lg font-bold text-slate-900">
+            <h2 className="flex items-center gap-2 pt-2 text-lg font-bold text-slate-900 dark:text-slate-100">
               <HardHat className="h-5 w-5 text-roz-orange" /> काम की जानकारी
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -269,7 +269,7 @@ export default function Profile() {
                     className="h-5 w-5 accent-roz-orange"
                   />
                   <span>
-                    <span className="block text-sm font-semibold text-slate-800">मैं उपलब्ध हूं</span>
+                    <span className="block text-sm font-semibold text-slate-800 dark:text-slate-100">मैं उपलब्ध हूं</span>
                     <span className="block text-xs text-slate-500">नए काम के लिए मुझसे संपर्क किया जा सकता है।</span>
                   </span>
                 </label>

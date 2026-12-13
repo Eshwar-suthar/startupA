@@ -31,7 +31,7 @@ export default function About() {
           className="h-56 w-full rounded-2xl object-cover shadow-sm"
         />
         <div className="flex flex-col justify-center rounded-2xl bg-gradient-to-br from-orange-50 to-blue-50 p-6">
-          <h2 className="text-xl font-extrabold text-slate-900">
+          <h2 className="text-xl font-extrabold text-slate-900 dark:text-slate-100">
             काम और भरोसा — दोनों एक मंच पर
           </h2>
           <p className="mt-2 text-sm text-slate-600">
@@ -52,7 +52,7 @@ export default function About() {
             <div className="rounded-xl bg-orange-50 p-3 text-roz-orange w-fit">
               <f.icon className="h-6 w-6" />
             </div>
-            <h3 className="mt-3 text-lg font-bold text-slate-900">{f.title}</h3>
+            <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-slate-100">{f.title}</h3>
             <p className="mt-1 text-sm text-slate-500">{f.text}</p>
           </div>
         ))}

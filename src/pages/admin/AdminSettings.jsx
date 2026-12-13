@@ -60,11 +60,7 @@ export default function AdminSettings() {
           aboutText: s?.aboutText || '',
           jobApprovalRequired: s?.jobApprovalRequired === true,
           adminApplicationApproval: s?.adminApplicationApproval === true,
-          maxActiveJobs: s?.maxActiveJobs ?? 50,
-          minWalletToPost: s?.minWalletToPost === true,
           coinsPerVerifiedBooking: s?.earningRules?.coinsPerVerifiedBooking ?? 10,
-          signupBonusEnabled: s?.earningRules?.signupBonusEnabled === true,
-          signupBonusCoins: s?.earningRules?.signupBonusCoins ?? 50,
         })
       })
       .catch((e) => {
@@ -91,12 +87,8 @@ export default function AdminSettings() {
       aboutText: form.aboutText,
       jobApprovalRequired: form.jobApprovalRequired,
       adminApplicationApproval: form.adminApplicationApproval,
-      maxActiveJobs: Number(form.maxActiveJobs || 1),
-      minWalletToPost: form.minWalletToPost,
       earningRules: {
         coinsPerVerifiedBooking: Number(form.coinsPerVerifiedBooking || 0),
-        signupBonusEnabled: form.signupBonusEnabled,
-        signupBonusCoins: Number(form.signupBonusCoins || 0),
       },
     })
       .then(() => {
@@ -161,29 +153,12 @@ export default function AdminSettings() {
             checked={form.adminApplicationApproval}
             onChange={(v) => setForm({ ...form, adminApplicationApproval: v })}
           />
-          <Toggle
-            label="काम पोस्ट के लिए वॉलेट ज़रूरी"
-            hint="चालू करने पर नियोक्ता को काम पोस्ट करने के लिए न्यूनतम RozCoins चाहिए।"
-            checked={form.minWalletToPost}
-            onChange={(v) => setForm({ ...form, minWalletToPost: v })}
-          />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Field label="अधिकतम सक्रिय काम">
-              <input className="input" type="number" min="1" value={form.maxActiveJobs ?? ''} onChange={(e) => setForm({ ...form, maxActiveJobs: e.target.value })} />
-            </Field>
-          </div>
         </Section>
 
         <Section icon={Coins} title="RozCoins नियम">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="सत्यापित बुकिंग पर रिवॉर्ड">
               <input className="input" type="number" min="0" value={form.coinsPerVerifiedBooking ?? ''} onChange={(e) => setForm({ ...form, coinsPerVerifiedBooking: e.target.value })} />
-            </Field>
-            <Field label="साइन-अप बोनस सिक्के">
-              <div className="flex items-center gap-2">
-                <input className="input" type="number" min="0" disabled={!form.signupBonusEnabled} value={form.signupBonusCoins ?? ''} onChange={(e) => setForm({ ...form, signupBonusCoins: e.target.value })} />
-                <input type="checkbox" className="h-4 w-4 shrink-0 accent-roz-orange" checked={form.signupBonusEnabled} onChange={(e) => setForm({ ...form, signupBonusEnabled: e.target.checked })} title="चालू करें" />
-              </div>
             </Field>
           </div>
         </Section>

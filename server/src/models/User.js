@@ -78,6 +78,10 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    preferences: {
+      notifyEmail: { type: Boolean, default: true },
+      notifySms: { type: Boolean, default: true },
+    },
     passwordResetToken: {
       type: String,
       default: undefined,

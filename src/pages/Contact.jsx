@@ -5,7 +5,6 @@ import { useToast } from '../context/ToastContext.jsx'
 export default function Contact() {
   const { showToast } = useToast()
   const [form, setForm] = useState({ name: '', email: '', message: '' })
-  const [sending, setSending] = useState(false)
   const [errors, setErrors] = useState({})
 
   function handleSubmit(e) {
@@ -16,12 +15,13 @@ export default function Contact() {
     if (form.message.trim().length < 10) errs.message = 'संदेश कम से कम 10 अक्षर का हो।'
     setErrors(errs)
     if (Object.keys(errs).length) return
-    setSending(true)
-    setTimeout(() => {
-      setSending(false)
-      setForm({ name: '', email: '', message: '' })
-      showToast('आपका संदेश भेज दिया गया है। जल्द ही संपर्क करेंगे!', 'success')
-    }, 800)
+
+    const subject = encodeURIComponent(`RozWork संपर्क — ${form.name.trim()}`)
+    const body = encodeURIComponent(
+      `${form.message.trim()}\n\n— ${form.name.trim()} (${form.email.trim()})`
+    )
+    window.location.href = `mailto:support@rozwork.in?subject=${subject}&body=${body}`
+    showToast('आपका ईमेल ऐप खुल रहा है — संदेश वहाँ से भेजें।', 'info')
   }
 
   return (
@@ -44,7 +44,7 @@ export default function Contact() {
           </div>
           <div className="mt-8 space-y-4">
             {[
-              { icon: Phone, title: 'फ़ोन / व्हाट्सऐप', value: '1800-XXX-XXXX' },
+              { icon: Phone, title: 'फ़ोन / व्हाट्सऐप', value: 'जल्द उपलब्ध होगा' },
               { icon: Mail, title: 'ईमेल', value: 'support@rozwork.in' },
               { icon: MessageCircle, title: 'सपोर्ट टाइमिंग', value: 'सुबह 9 बजे – रात 9 बजे, 7 दिन' },
               { icon: Clock, title: 'आपातकालीन हेल्पलाइन', value: 'काम के दौरान भी सपोर्ट उपलब्ध' },
@@ -54,7 +54,7 @@ export default function Contact() {
                   <c.icon className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-slate-900">{c.title}</p>
+                  <p className="text-sm font-bold text-slate-900 dark:text-slate-100">{c.title}</p>
                   <p className="text-sm text-slate-500">{c.value}</p>
                 </div>
               </div>
@@ -63,7 +63,7 @@ export default function Contact() {
         </div>
 
         <form onSubmit={handleSubmit} className="card h-fit p-6">
-          <h2 className="text-lg font-bold text-slate-900">हमें संदेश भेजें</h2>
+          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">हमें संदेश भेजें</h2>
           <div className="mt-4 space-y-4">
             <div>
               <label className="label" htmlFor="cname">नाम</label>
@@ -99,10 +99,14 @@ export default function Contact() {
               />
               {errors.message ? <p className="mt-1 text-xs text-red-600">{errors.message}</p> : null}
             </div>
-            <button type="submit" disabled={sending} className="btn-primary w-full">
+            <button type="submit" className="btn-primary w-full">
               <Send className="h-4 w-4" />
-              {sending ? 'भेजा जा रहा है…' : 'संदेश भेजें'}
+              ईमेल ऐप में भेजें
             </button>
+            <p className="text-xs text-slate-400">
+              यह आपका ईमेल ऐप खोलेगा — संदेश वहाँ से भेजें। वैकल्पिक रूप से support@rozwork.in पर
+              सीधे ईमेल करें।
+            </p>
           </div>
         </form>
       </div>

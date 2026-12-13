@@ -20,6 +20,9 @@ export function forgotPassword(payload) {
   return apiRequest('/auth/forgot-password', { method: 'POST', body: payload })
 }
 
-export function resetPassword(payload) {
-  return apiRequest('/auth/reset-password', { method: 'POST', body: payload })
+export function resetPassword({ email, token, newPassword }) {
+  return apiRequest('/auth/reset-password', {
+    method: 'POST',
+    body: { email, token, newPassword },
+  })
 }

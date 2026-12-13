@@ -43,6 +43,10 @@ export const userResponse = async (user) => {
     experience: user.experience || '',
     availability: user.availability,
     bio: user.bio || '',
+    preferences: {
+      notifyEmail: user.preferences?.notifyEmail !== false,
+      notifySms: user.preferences?.notifySms !== false,
+    },
     verified: user.verified,
     createdAt: user.createdAt,
   };

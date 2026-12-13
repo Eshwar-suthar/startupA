@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard,
@@ -8,54 +8,33 @@ import {
   Briefcase,
   FileText,
   CalendarCheck,
-  CreditCard,
-  IndianRupee,
   Coins,
-  MapPin,
-  Flag,
   Tags,
-  Bell,
   Settings,
   LogOut,
+  Menu,
 } from 'lucide-react'
 import Logo from '../components/Logo.jsx'
 import ThemeToggle from '../components/ThemeToggle.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
-import { getWallet } from '../services/wallet.js'
 
 const links = [
   { to: '/admin', icon: LayoutDashboard, label: 'डैशबोर्ड', end: true },
-  { to: '/admin/rozcoins', icon: Coins, label: 'RozCoins' },
-  { to: '/admin/coin-requests', icon: Coins, label: 'सिक्का अनुरोध' },
   { to: '/admin/users', icon: Users, label: 'यूज़र' },
   { to: '/admin/users?tab=workers', icon: HardHat, label: 'मज़दूर' },
   { to: '/admin/users?tab=employers', icon: Building2, label: 'नियोक्ता' },
-  { to: '/admin/locations', icon: MapPin, label: 'लोकेशन' },
   { to: '/admin/jobs', icon: Briefcase, label: 'काम' },
   { to: '/admin/applications', icon: FileText, label: 'आवेदन' },
-  { to: '/admin/bookings', icon: CalendarCheck, label: 'बुकिंग्स' },
-  { to: '/admin/payments', icon: CreditCard, label: 'भुगतान' },
-  { to: '/admin/revenue', icon: IndianRupee, label: 'रेवेन्यू' },
-  { to: '/admin/reports', icon: Flag, label: 'रिपोर्ट्स' },
-  { to: '/admin/categories', icon: Tags, label: 'कैटेगरीज़' },
-  { to: '/admin/notifications', icon: Bell, label: 'सूचनाएं' },
+  { to: '/admin/bookings', icon: CalendarCheck, label: 'बुकिंग' },
+  { to: '/admin/coin-requests', icon: Coins, label: 'सिक्का अनुरोध' },
+  { to: '/admin/categories', icon: Tags, label: 'श्रेणियाँ' },
   { to: '/admin/settings', icon: Settings, label: 'सेटिंग्स' },
 ]
 
 export default function AdminLayout() {
   const { user, logout } = useAuth()
   const [open, setOpen] = useState(false)
-  const [coins, setCoins] = useState(null)
   const navigate = useNavigate()
-
-  useEffect(() => {
-    getWallet()
-      .then((r) => {
-        const w = r?.wallet || r?.data || r
-        setCoins(w?.balance != null ? Number(w.balance) : null)
-      })
-      .catch(() => {})
-  }, [])
 
   function handleLogout() {
     logout()
@@ -132,19 +111,12 @@ export default function AdminLayout() {
             onClick={() => setOpen(true)}
             aria-label="मेनू खोलें"
           >
-            <LayoutDashboard className="h-6 w-6" />
+            <Menu className="h-6 w-6" />
           </button>
           <h1 className="text-sm font-semibold text-slate-500 dark:text-slate-400">
             एडमिन पैनल · <span className="text-slate-800 dark:text-slate-100">{user?.name}</span>
           </h1>
           <div className="ml-auto flex items-center gap-2">
-            <div
-              className="flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-sm font-bold text-amber-700 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-400"
-              title="आपका RozCoins बैलेंस"
-            >
-              <Coins className="h-4 w-4" />
-              {coins ?? '—'}
-            </div>
             <ThemeToggle />
           </div>
         </header>

@@ -128,7 +128,13 @@ export const getJob = asyncHandler(async (req, res) => {
   if (job.status !== 'approved' && !isOwnerOrAdmin) {
     throw new ApiError(404, 'जॉब नहीं मिली।');
   }
-  res.json({ job });
+
+  let hasApplied = false;
+  if (req.user && req.user.role === 'worker') {
+    hasApplied = Boolean(await Application.exists({ job: job._id, worker: req.user._id }));
+  }
+
+  res.json({ job, hasApplied });
 });
 
 export const updateJob = asyncHandler(async (req, res) => {

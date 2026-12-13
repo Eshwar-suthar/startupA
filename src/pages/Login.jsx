@@ -45,12 +45,12 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
       <header className="container-x flex h-16 items-center">
         <Logo />
       </header>
       <main className="flex flex-1 items-center justify-center px-4 py-10">
-        <div className="grid w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-sm lg:grid-cols-2">
+        <div className="grid w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-slate-900 dark:ring-1 dark:ring-slate-800 lg:grid-cols-2">
           <div className="relative hidden lg:block">
             <img
               src="/images/login-hero.jpg"
@@ -67,8 +67,8 @@ export default function Login() {
           </div>
 
           <div className="p-8">
-            <h1 className="text-2xl font-extrabold text-slate-900">लॉगिन करें</h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">लॉगिन करें</h1>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               अपना अकाउंट जारी रखने के लिए लॉगिन करें।
             </p>
 
@@ -84,7 +84,7 @@ export default function Login() {
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   autoComplete="email"
                 />
-                {errors.email ? <p className="mt-1 text-xs text-red-600">{errors.email}</p> : null}
+                {errors.email ? <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.email}</p> : null}
               </div>
               <div>
                 <label className="label" htmlFor="password">पासवर्ड</label>
@@ -101,16 +101,16 @@ export default function Login() {
                   <button
                     type="button"
                     onClick={() => setShow(!show)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                     aria-label={show ? 'पासवर्ड छुपाएं' : 'पासवर्ड दिखाएं'}
                   >
                     {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
-                {errors.password ? <p className="mt-1 text-xs text-red-600">{errors.password}</p> : null}
+                {errors.password ? <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.password}</p> : null}
               </div>
               {errors.form ? (
-                <p className="rounded-xl bg-red-50 px-3 py-2 text-xs text-red-600">{errors.form}</p>
+                <p className="rounded-xl bg-red-50 px-3 py-2 text-xs text-red-600 dark:bg-red-950 dark:text-red-300">{errors.form}</p>
               ) : null}
               <button type="submit" disabled={submitting} className="btn-primary w-full">
                 <LogIn className="h-4 w-4" />
@@ -123,7 +123,7 @@ export default function Login() {
                 पासवर्ड भूल गए?
               </Link>
             </div>
-            <p className="mt-6 text-center text-sm text-slate-500">
+            <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
               अभी अकाउंट नहीं है?{' '}
               <Link to="/register" className="font-bold text-roz-orange hover:underline">
                 निःशुल्क जुड़ें

@@ -123,7 +123,7 @@ export default function JobForm() {
       </Link>
 
       <form onSubmit={handleSubmit} className="card space-y-5 p-6">
-        <h1 className="text-2xl font-extrabold text-slate-900">
+        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">
           {isEdit ? 'काम संपादित करें' : 'नया काम पोस्ट करें'}
         </h1>
 

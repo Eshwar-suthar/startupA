@@ -56,12 +56,12 @@ export default function Register() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
       <header className="container-x flex h-16 items-center">
         <Logo />
       </header>
       <main className="flex flex-1 items-center justify-center px-4 py-10">
-        <div className="grid w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-sm lg:grid-cols-2">
+        <div className="grid w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-slate-900 dark:ring-1 dark:ring-slate-800 lg:grid-cols-2">
           <div className="relative hidden lg:block">
             <img
               src="/images/register-hero.jpg"
@@ -78,8 +78,8 @@ export default function Register() {
           </div>
 
           <div className="p-8">
-            <h1 className="text-2xl font-extrabold text-slate-900">नया अकाउंट बनाएं</h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">नया अकाउंट बनाएं</h1>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               कुछ ही मिनटों में RozWork से जुड़ें — बिल्कुल मुफ़्त।
             </p>
 
@@ -96,15 +96,15 @@ export default function Register() {
                     onClick={() => setForm({ ...form, role: o.key })}
                     className={`rounded-xl border-2 p-3 text-left transition-colors ${
                       form.role === o.key
-                        ? 'border-roz-orange bg-orange-50'
-                        : 'border-slate-200 bg-white hover:border-slate-300'
+                        ? 'border-roz-orange bg-orange-50 dark:bg-orange-950/40'
+                        : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600'
                     }`}
                   >
                     <o.icon
                       className={`h-6 w-6 ${form.role === o.key ? 'text-roz-orange' : 'text-slate-400'}`}
                     />
-                    <p className="mt-1 text-sm font-bold text-slate-900">{o.label}</p>
-                    <p className="text-xs text-slate-500">{o.sub}</p>
+                    <p className="mt-1 text-sm font-bold text-slate-900 dark:text-slate-100">{o.label}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{o.sub}</p>
                   </button>
                 ))}
               </div>
@@ -121,7 +121,7 @@ export default function Register() {
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   autoComplete="name"
                 />
-                {errors.name ? <p className="mt-1 text-xs text-red-600">{errors.name}</p> : null}
+                {errors.name ? <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.name}</p> : null}
               </div>
               <div>
                 <label className="label" htmlFor="rmobile">मोबाइल नंबर</label>
@@ -136,7 +136,7 @@ export default function Register() {
                   onChange={(e) => setForm({ ...form, mobile: e.target.value.replace(/\D/g, '') })}
                   autoComplete="tel"
                 />
-                {errors.mobile ? <p className="mt-1 text-xs text-red-600">{errors.mobile}</p> : null}
+                {errors.mobile ? <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.mobile}</p> : null}
               </div>
               <div>
                 <label className="label" htmlFor="remail">ईमेल</label>
@@ -149,7 +149,7 @@ export default function Register() {
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   autoComplete="email"
                 />
-                {errors.email ? <p className="mt-1 text-xs text-red-600">{errors.email}</p> : null}
+                {errors.email ? <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.email}</p> : null}
               </div>
               <div>
                 <label className="label" htmlFor="rpassword">पासवर्ड</label>
@@ -166,16 +166,16 @@ export default function Register() {
                   <button
                     type="button"
                     onClick={() => setShow(!show)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                     aria-label={show ? 'पासवर्ड छुपाएं' : 'पासवर्ड दिखाएं'}
                   >
                     {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
-                {errors.password ? <p className="mt-1 text-xs text-red-600">{errors.password}</p> : null}
+                {errors.password ? <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.password}</p> : null}
               </div>
               {errors.form ? (
-                <p className="rounded-xl bg-red-50 px-3 py-2 text-xs text-red-600">{errors.form}</p>
+                <p className="rounded-xl bg-red-50 px-3 py-2 text-xs text-red-600 dark:bg-red-950 dark:text-red-300">{errors.form}</p>
               ) : null}
               <button type="submit" disabled={submitting} className="btn-primary w-full">
                 <UserPlus className="h-4 w-4" />
@@ -183,7 +183,7 @@ export default function Register() {
               </button>
             </form>
 
-            <p className="mt-6 text-center text-sm text-slate-500">
+            <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
               पहले से अकाउंट है?{' '}
               <Link to="/login" className="font-bold text-roz-blue hover:underline">
                 लॉगिन करें

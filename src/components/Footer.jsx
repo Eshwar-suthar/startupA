@@ -38,7 +38,7 @@ export default function Footer() {
             <li><Link to="/jobs" className="hover:text-roz-orange">काम खोजें</Link></li>
             <li><Link to="/workers" className="hover:text-roz-orange">मज़दूर खोजें</Link></li>
             <li><Link to="/jobs/new" className="hover:text-roz-orange">काम पोस्ट करें</Link></li>
-            <li><Link to="/categories" className="hover:text-roz-orange">कैटेगरीज़</Link></li>
+            <li><Link to="/jobs" className="hover:text-roz-orange">कैटेगरीज़</Link></li>
           </ul>
         </div>
 

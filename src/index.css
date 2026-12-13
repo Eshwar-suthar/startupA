@@ -5,6 +5,8 @@
 @theme {
   --color-roz-orange: #f97316;
   --color-roz-blue: #3b82f6;
+  --color-navy-950: #0b1120;
+  --color-navy-900: #0f172a;
   --font-sans: "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
 }
 

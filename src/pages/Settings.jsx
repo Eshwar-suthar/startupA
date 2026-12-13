@@ -63,14 +63,14 @@ export default function Settings() {
   return (
     <div className="max-w-2xl space-y-6">
       <div className="card space-y-5 p-6">
-        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
           <Bell className="h-5 w-5 text-roz-blue" /> सूचना प्राथमिकताएं
         </h2>
         <form onSubmit={savePrefs} className="space-y-4">
-          <label className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-4 cursor-pointer hover:bg-slate-50">
+          <label className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-4 cursor-pointer hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800">
             <span>
-              <span className="block text-sm font-semibold text-slate-800">ईमेल सूचनाएं</span>
-              <span className="block text-xs text-slate-500">नए काम, आवेदन और बुकिंग की जानकारी ईमेल पर।</span>
+              <span className="block text-sm font-semibold text-slate-800 dark:text-slate-200">ईमेल सूचनाएं</span>
+              <span className="block text-xs text-slate-500 dark:text-slate-400">नए काम, आवेदन और बुकिंग की जानकारी ईमेल पर।</span>
             </span>
             <input
               type="checkbox"
@@ -79,10 +79,10 @@ export default function Settings() {
               onChange={(e) => setPrefs({ ...prefs, notifyEmail: e.target.checked })}
             />
           </label>
-          <label className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-4 cursor-pointer hover:bg-slate-50">
+          <label className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-4 cursor-pointer hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800">
             <span>
-              <span className="block text-sm font-semibold text-slate-800">एसएमएस सूचनाएं</span>
-              <span className="block text-xs text-slate-500">महत्वपूर्ण अपडेट मोबाइल पर SMS के ज़रिए।</span>
+              <span className="block text-sm font-semibold text-slate-800 dark:text-slate-200">एसएमएस सूचनाएं</span>
+              <span className="block text-xs text-slate-500 dark:text-slate-400">महत्वपूर्ण अपडेट मोबाइल पर SMS के ज़रिए।</span>
             </span>
             <input
               type="checkbox"
@@ -100,7 +100,7 @@ export default function Settings() {
       </div>
 
       <div className="card space-y-5 p-6">
-        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
           <KeyRound className="h-5 w-5 text-roz-orange" /> पासवर्ड बदलें
         </h2>
         <form onSubmit={handlePw} className="space-y-4">
@@ -115,7 +115,7 @@ export default function Settings() {
               autoComplete="current-password"
             />
             {pwErrors.currentPassword ? (
-              <p className="mt-1 text-xs text-red-600">{pwErrors.currentPassword}</p>
+              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{pwErrors.currentPassword}</p>
             ) : null}
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -130,7 +130,7 @@ export default function Settings() {
                 autoComplete="new-password"
               />
               {pwErrors.newPassword ? (
-                <p className="mt-1 text-xs text-red-600">{pwErrors.newPassword}</p>
+                <p className="mt-1 text-xs text-red-600 dark:text-red-400">{pwErrors.newPassword}</p>
               ) : null}
             </div>
             <div>
@@ -144,12 +144,12 @@ export default function Settings() {
                 autoComplete="new-password"
               />
               {pwErrors.confirm ? (
-                <p className="mt-1 text-xs text-red-600">{pwErrors.confirm}</p>
+                <p className="mt-1 text-xs text-red-600 dark:text-red-400">{pwErrors.confirm}</p>
               ) : null}
             </div>
           </div>
           {pwErrors.form ? (
-            <p className="rounded-xl bg-red-50 px-3 py-2 text-xs text-red-600">{pwErrors.form}</p>
+            <p className="rounded-xl bg-red-50 px-3 py-2 text-xs text-red-600 dark:bg-red-950 dark:text-red-300">{pwErrors.form}</p>
           ) : null}
           <div className="flex justify-end">
             <button type="submit" disabled={pwSaving} className="btn-primary">
@@ -162,12 +162,12 @@ export default function Settings() {
 
       <div className="card flex items-center justify-between p-6">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-red-50 p-2.5 text-red-500">
+          <div className="rounded-xl bg-red-50 p-2.5 text-red-500 dark:bg-red-950">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-sm font-bold text-slate-800">डिवाइस से बाहर जाएं</p>
-            <p className="text-xs text-slate-500">इस डिवाइस से लॉग आउट करें।</p>
+            <p className="text-sm font-bold text-slate-800 dark:text-slate-200">डिवाइस से बाहर जाएं</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">इस डिवाइस से लॉग आउट करें।</p>
           </div>
         </div>
         <button type="button" onClick={logout} className="btn-danger btn-sm">

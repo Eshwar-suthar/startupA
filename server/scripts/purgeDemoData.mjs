@@ -18,7 +18,7 @@ const env = (k) => (envTxt.split('\n').find((l) => l.startsWith(k + '=')) || '')
 
 const CONFIRM = process.argv.includes('--confirm')
 
-await mongoose.connect(env('MONGODB_URI'))
+await mongoose.connect(env('MONGO_URI') || env('MONGODB_URI'))
 const db = mongoose.connection.db
 
 const adminEmail = env('ADMIN_EMAIL').toLowerCase()

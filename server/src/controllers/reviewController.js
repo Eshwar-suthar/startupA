@@ -19,11 +19,15 @@ export const createReview = asyncHandler(async (req, res) => {
     throw new ApiError(400, 'केवल सत्यापित (verified) बुकिंग पर रिव्यू दिया जा सकता है।');
   }
 
-  const isParticipant =
-    String(booking.worker) === String(req.user._id) ||
-    String(booking.employer) === String(req.user._id);
-  if (!isParticipant) {
-    throw new ApiError(403, 'केवल बुकिंग से जुड़े पक्ष ही रिव्यू दे सकते हैं।');
+  // A review always targets the worker, so only the employer (the one being
+  // served) may create it. Allowing the worker here would let them write a
+  // review with themselves as both reviewer and target, inflating their own
+  // rating.
+  if (String(booking.employer) !== String(req.user._id)) {
+    throw new ApiError(403, 'केवल नियोक्ता ही मज़दूर को रिव्यू दे सकते हैं।');
+  }
+  if (String(booking.worker) === String(req.user._id)) {
+    throw new ApiError(400, 'आप अपने आप को रिव्यू नहीं दे सकते।');
   }
 
   const duplicate = await Review.findOne({ booking: booking._id, reviewer: req.user._id });

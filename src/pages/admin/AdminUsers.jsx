@@ -61,8 +61,8 @@ export default function AdminUsers() {
     if (type === 'suspend') payload.status = 'suspended'
     if (type === 'activate') payload.status = 'active'
     if (type === 'ban') payload.status = 'banned'
-    if (type === 'verify') payload.isVerified = true
-    if (type === 'unverify') payload.isVerified = false
+    if (type === 'verify') payload.verified = true
+    if (type === 'unverify') payload.verified = false
     if (type === 'role-worker') payload.role = 'worker'
     if (type === 'role-employer') payload.role = 'employer'
 
@@ -83,7 +83,7 @@ export default function AdminUsers() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold text-slate-900">यूज़र प्रबंधन</h1>
+      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">यूज़र प्रबंधन</h1>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="flex gap-1 rounded-xl border border-slate-200 bg-white p-1">
@@ -139,7 +139,7 @@ export default function AdminUsers() {
               {users.map((u) => (
                 <tr key={u._id} className="hover:bg-slate-50">
                   <td className="px-4 py-3">
-                    <p className="font-bold text-slate-800">{u.name}</p>
+                    <p className="font-bold text-slate-800 dark:text-slate-100">{u.name}</p>
                     <p className="text-xs text-slate-400">{u.email} · {u.mobile}</p>
                   </td>
                   <td className="px-4 py-3">
@@ -159,7 +159,7 @@ export default function AdminUsers() {
                     )}
                   </td>
                   <td className="px-4 py-3">
-                    {u.isVerified ? (
+                    {u.verified ? (
                       <span className="badge bg-blue-100 text-roz-blue">
                         <ShieldCheck className="h-3 w-3" /> सत्यापित
                       </span>
@@ -201,7 +201,7 @@ export default function AdminUsers() {
                           <Ban className="h-4 w-4" />
                         </button>
                       ) : null}
-                      {u.isVerified ? (
+                      {u.verified ? (
                         <button
                           type="button"
                           disabled={busy === u._id}

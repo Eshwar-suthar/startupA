@@ -41,14 +41,14 @@ export default function WorkerCard({ worker }) {
           {initial(worker.name)}
         </div>
         <span
-          className={`absolute -bottom-1 -right-1 h-4 w-4 rounded-full border-2 border-white ${
-            isAvailable ? 'bg-emerald-500' : 'bg-slate-300'
+          className={`absolute -bottom-1 -right-1 h-4 w-4 rounded-full border-2 border-white dark:border-slate-900 ${
+            isAvailable ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-600'
           }`}
           title={isAvailable ? 'उपलब्ध' : 'उपलब्ध नहीं'}
         />
       </div>
 
-      <h3 className="mt-3 text-base font-bold text-slate-900">
+      <h3 className="mt-3 text-base font-bold text-slate-900 dark:text-slate-100">
         <Link to={`/workers/${worker._id}`} className="hover:text-roz-orange">
           {worker.name}
         </Link>
@@ -58,12 +58,12 @@ export default function WorkerCard({ worker }) {
         <RatingStars value={worker.avgRating || worker.rating} />
       </div>
 
-      <div className="mt-3 space-y-1.5 text-xs text-slate-500">
+      <div className="mt-3 space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
         {desiredWork ? (
           <p className="inline-flex items-start gap-1">
             <HardHat className="mt-0.5 h-3.5 w-3.5 shrink-0 text-roz-orange" />
             <span>
-              <span className="font-semibold text-slate-700">काम करना चाहता है:</span>{' '}
+              <span className="font-semibold text-slate-700 dark:text-slate-200">काम करना चाहता है:</span>{' '}
               {desiredWork}
             </span>
           </p>
@@ -91,7 +91,9 @@ export default function WorkerCard({ worker }) {
 
       <span
         className={`badge mt-3 ${
-          isAvailable ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'
+          isAvailable
+            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+            : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300'
         }`}
       >
         {isAvailable ? 'उपलब्ध' : 'व्यस्त'}

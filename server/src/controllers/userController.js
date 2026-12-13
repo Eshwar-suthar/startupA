@@ -119,7 +119,7 @@ export const getUserProfile = asyncHandler(async (req, res) => {
 });
 
 export const updateProfile = asyncHandler(async (req, res) => {
-  const allowed = ['name', 'companyName', 'village', 'city', 'district', 'skills', 'experience', 'availability', 'bio', 'avatar'];
+  const allowed = ['name', 'companyName', 'village', 'city', 'district', 'skills', 'experience', 'availability', 'bio', 'avatar', 'preferences'];
   const fields = pick(req.body, allowed);
 
   if (fields.skills && !Array.isArray(fields.skills)) {
@@ -127,6 +127,16 @@ export const updateProfile = asyncHandler(async (req, res) => {
   }
   if (fields.availability && !['available', 'not_available', 'busy'].includes(fields.availability)) {
     throw new ApiError(422, 'availability सही नहीं है।');
+  }
+  if (fields.preferences !== undefined) {
+    if (typeof fields.preferences !== 'object' || Array.isArray(fields.preferences)) {
+      throw new ApiError(422, 'preferences सही नहीं हैं।');
+    }
+    const current = req.user.preferences?.toObject?.() || req.user.preferences || {};
+    const next = { ...current };
+    if (typeof fields.preferences.notifyEmail === 'boolean') next.notifyEmail = fields.preferences.notifyEmail;
+    if (typeof fields.preferences.notifySms === 'boolean') next.notifySms = fields.preferences.notifySms;
+    fields.preferences = next;
   }
 
   Object.assign(req.user, fields);

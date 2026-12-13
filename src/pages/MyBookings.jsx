@@ -93,7 +93,7 @@ export default function MyBookings() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold text-slate-900">मेरी बुकिंग्स</h1>
+      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">मेरी बुकिंग्स</h1>
 
       {loading ? (
         <RowSkeleton count={6} />
@@ -110,7 +110,7 @@ export default function MyBookings() {
             return (
               <div key={b._id} className="p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Link to={`/jobs/${b.job?._id}`} className="font-bold text-slate-800 hover:text-roz-orange">
+                  <Link to={`/jobs/${b.job?._id}`} className="font-bold text-slate-800 dark:text-slate-100 hover:text-roz-orange">
                     {b.job?.title || 'काम'}
                   </Link>
                   <span className={`badge ${st.cls}`}>{st.label}</span>
@@ -146,7 +146,7 @@ export default function MyBookings() {
                 {other ? (
                   <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
                     <span>
-                      {isEmployer ? 'मज़दूर' : 'नियोक्ता'}: <strong className="text-slate-700">{other.name}</strong>
+                      {isEmployer ? 'मज़दूर' : 'नियोक्ता'}: <strong className="text-slate-700 dark:text-slate-200">{other.name}</strong>
                     </span>
                     {other.mobile ? (
                       <>

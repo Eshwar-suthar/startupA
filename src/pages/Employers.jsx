@@ -26,7 +26,7 @@ export default function Employers() {
 
   return (
     <div className="container-x py-8 sm:py-10">
-      <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
+      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 sm:text-3xl">
         नियोक्ता खोजें
       </h1>
       <p className="mt-2 max-w-2xl text-sm text-slate-500">
@@ -62,7 +62,7 @@ export default function Employers() {
                   </div>
                 )}
                 <div className="min-w-0">
-                  <p className="truncate font-bold text-slate-900">{e.name}</p>
+                  <p className="truncate font-bold text-slate-900 dark:text-slate-100">{e.name}</p>
                   {e.companyName ? (
                     <p className="flex items-center gap-1 text-xs text-slate-500">
                       <Building2 className="h-3 w-3" /> {e.companyName}

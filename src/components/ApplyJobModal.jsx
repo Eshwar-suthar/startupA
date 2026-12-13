@@ -39,7 +39,7 @@ export default function ApplyJobModal({ open, onClose, job, onApplied }) {
 
   function handleApply() {
     if (!hasCoins) {
-      showToast("आपके पास Apply करने के लिए पर्याप्त Coins नहीं हैं।", "error");
+      showToast("आवेदन करने के लिए पर्याप्त सिक्के नहीं हैं।", "error");
       return;
     }
     setSubmitting(true);
@@ -70,7 +70,7 @@ export default function ApplyJobModal({ open, onClose, job, onApplied }) {
     >
       <div className="space-y-4">
         <div className="rounded-xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/60">
-          <p className="text-lg font-extrabold text-slate-900">{job.title}</p>
+          <p className="text-lg font-extrabold text-slate-900 dark:text-slate-100">{job.title}</p>
           <div className="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
             <p className="font-semibold text-slate-700 dark:text-slate-200">
               नियोक्ता: {job.employer?.name || "अनजान"}
@@ -92,21 +92,21 @@ export default function ApplyJobModal({ open, onClose, job, onApplied }) {
         <div className="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-900 dark:bg-amber-950">
           <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 dark:text-amber-300">
             <Coins className="h-4 w-4" />
-            आपके Coins
+            आपके सिक्के
           </span>
           <span className="text-lg font-extrabold text-amber-700 dark:text-amber-300">
             {coins == null ? "…" : coins}
           </span>
         </div>
 
-        <p className="text-xs text-slate-500">
-          Apply करने पर <strong>1 Coin</strong> कटेगा।
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          आवेदन करने पर <strong>1 सिक्का</strong> कटेगा।
         </p>
 
         {coins != null && !hasCoins ? (
           <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>You don&apos;t have enough Coins to apply.</span>
+            <span>आवेदन करने के लिए आपके पास पर्याप्त सिक्के नहीं हैं।</span>
           </div>
         ) : null}
 
@@ -121,7 +121,7 @@ export default function ApplyJobModal({ open, onClose, job, onApplied }) {
             className="btn-primary"
           >
             <CheckCircle2 className="h-4 w-4" />
-            {submitting ? "आवेदन हो रहा है…" : "Apply Now"}
+            {submitting ? "आवेदन हो रहा है…" : "अभी आवेदन करें"}
           </button>
         </div>
       </div>

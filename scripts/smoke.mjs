@@ -74,7 +74,7 @@ console.log('\n=== 4. Landing-page data loads for each role (what the UI calls r
 const rolePages = {
   worker: ['/jobs', '/users/workers', '/wallet/me', '/applications/my', '/bookings/my', '/notifications', '/conversations', '/reports/my'],
   employer: ['/jobs', '/users/employers', '/jobs/my', '/bookings/my', '/notifications', '/conversations', '/stats'],
-  admin: ['/admin/stats', '/admin/charts', '/admin/users', '/admin/jobs', '/admin/applications', '/admin/bookings', '/admin/transactions', '/admin/reports', '/admin/payments', '/admin/settings', '/admin/locations', '/admin/coins/summary', '/admin/coin-requests', '/categories', '/stats'],
+  admin: ['/admin/stats', '/admin/users', '/admin/jobs', '/admin/applications', '/admin/bookings', '/admin/settings', '/categories', '/stats'],
 }
 for (const [role, paths] of Object.entries(rolePages)) {
   for (const p of paths) {

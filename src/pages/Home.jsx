@@ -100,27 +100,35 @@ export default function Home() {
 
   return (
     <div className="overflow-x-clip">
-      <section className="relative overflow-hidden">
+      <section className="relative isolate overflow-hidden bg-navy-950">
         <img
-          src="/images/home-hero.jpg"
+          src="/images/home-hero-trades.jpg"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/75 via-slate-900/55 to-roz-orange/60" />
-        <div className="relative container-x py-14 sm:py-20 text-center">
-          <h1 className="mx-auto max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
+        <div className="absolute inset-0 bg-gradient-to-b from-navy-950/90 via-navy-900/80 to-navy-950/95" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(11,17,32,0.6)_78%)]" />
+        <div className="relative container-x py-16 text-center sm:py-24 lg:py-28">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-orange-200 backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-roz-orange" />
+            भरोसेमंद स्थानीय काम और मज़दूर
+          </span>
+          <h1 className="mx-auto mt-5 max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
             काम ढूँढना हो या काम करवाना हो —{' '}
             <span className="text-roz-orange">RozWork</span> पर सब आसान है।
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-white/85 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-base text-slate-200 sm:text-lg">
             Your local work & job marketplace. Find trusted workers around you, or
             post a job and hire in minutes.
           </p>
 
-          <div className="mx-auto mt-8 max-w-2xl">
+          <div className="mx-auto mt-8 max-w-3xl">
             <form
-              className="card flex flex-col gap-2 p-3 sm:flex-row"
+              className="flex flex-col gap-2 rounded-2xl border border-white/15 bg-white/95 p-3 shadow-2xl shadow-black/30 backdrop-blur sm:flex-row"
               onSubmit={(e) => {
                 e.preventDefault()
                 const kw = e.target.elements.q.value
@@ -156,15 +164,15 @@ export default function Home() {
                 placeholder="शहर / जगह"
                 className="input sm:w-36"
               />
-              <button type="submit" className="btn-primary">
+              <button type="submit" className="btn-primary shrink-0 shadow-lg shadow-orange-500/25">
                 काम खोजें
               </button>
             </form>
-            <p className="mt-4 text-sm text-white/85">
+            <p className="mt-4 text-sm text-slate-200">
               काम करवाना है?{' '}
               <Link
                 to={user ? '/jobs/new' : '/login'}
-                className="font-bold text-amber-300 hover:underline"
+                className="font-bold text-orange-300 hover:text-orange-200 hover:underline"
               >
                 यहाँ अपना काम पोस्ट करें →
               </Link>
@@ -174,15 +182,15 @@ export default function Home() {
       </section>
 
       {catLoading ? (
-        <div className="container-x mt-8 flex flex-wrap justify-center gap-2">
+        <div className="container-x mt-10 flex flex-wrap justify-center gap-2">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-9 w-28 animate-pulse rounded-full bg-slate-200" />
+            <div key={i} className="h-10 w-28 animate-pulse rounded-full bg-slate-200" />
           ))}
         </div>
       ) : catError ? (
         false
       ) : categories.length ? (
-        <div className="container-x mt-8">
+        <div className="container-x mt-10">
           <CategoryPills categories={categories} />
         </div>
       ) : null}
@@ -201,7 +209,7 @@ export default function Home() {
                   <s.icon className="h-6 w-6" />
                 </div>
                 <div>
-                  <p className="text-2xl font-extrabold text-slate-900">{s.value ?? '—'}</p>
+                  <p className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">{s.value ?? '—'}</p>
                   <p className="text-sm text-slate-500">{s.label}</p>
                 </div>
               </div>
@@ -212,7 +220,7 @@ export default function Home() {
 
       <section className="container-x mt-14">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-extrabold text-slate-900">हाल ही के काम</h2>
+          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">हाल ही के काम</h2>
           <Link to="/jobs" className="btn-ghost btn-sm">
             सभी देखें <ArrowRight className="h-4 w-4" />
           </Link>
@@ -245,7 +253,7 @@ export default function Home() {
 
       <section className="container-x mt-14">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-extrabold text-slate-900">हाल के मज़दूर</h2>
+          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">हाल के मज़दूर</h2>
           <Link to="/workers" className="btn-ghost btn-sm">
             सभी देखें <ArrowRight className="h-4 w-4" />
           </Link>
@@ -281,10 +289,10 @@ export default function Home() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
             <div key={f.title} className="card p-6">
-              <div className="rounded-xl bg-blue-50 p-3 text-roz-blue w-fit">
+              <div className="w-fit rounded-xl bg-orange-50 p-3 text-roz-orange">
                 <f.icon className="h-6 w-6" />
               </div>
-              <h3 className="mt-3 text-lg font-bold text-slate-900">{f.title}</h3>
+              <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-slate-100">{f.title}</h3>
               <p className="mt-1 text-sm text-slate-500">{f.text}</p>
             </div>
           ))}

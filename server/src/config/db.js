@@ -1,47 +1,76 @@
+﻿import dns from 'node:dns';
 import mongoose from 'mongoose';
 import config from './index.js';
+import { assertRemoteMongoUri } from './mongoUri.js';
+
+mongoose.set('bufferCommands', false);
+
+let listenersRegistered = false;
+const maskUri = (uri = '') => uri.replace(/\/\/([^:@/]+):([^@/]+)@/, '//$1:***@');
+
+const registerConnectionListeners = () => {
+  if (listenersRegistered) return;
+  listenersRegistered = true;
+
+  mongoose.connection.on('connected', () => {
+    console.log(`[DB] MongoDB Atlas connected: ${mongoose.connection.host}`);
+  });
+
+  mongoose.connection.on('disconnected', () => {
+    console.warn('[DB] MongoDB disconnected.');
+  });
+
+  mongoose.connection.on('error', (err) => {
+    console.error(`[DB] MongoDB connection error: ${err.message}`);
+  });
+};
 
 const connectDB = async () => {
-  const uri = config.mongodbUri;
-  if (!uri || uri.includes('<') || uri.trim() === '') {
-    console.error('MONGODB_URI missing or still a placeholder — set it in server/.env');
-    return false;
-  }
+  registerConnectionListeners();
 
-  const tryConnect = () =>
-    mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 15000,
-    });
-
-  if (config.env === 'test') {
+  if (config.mongoDnsServers.length > 0) {
     try {
-      await tryConnect();
-      return true;
+      dns.setServers(config.mongoDnsServers);
+      console.log(`[DB] Using custom DNS servers: ${config.mongoDnsServers.join(', ')}`);
     } catch (err) {
-      console.error('MongoDB connection failed:', err.message);
+      console.error(`[DB] Invalid MONGO_DNS_SERVERS: ${err.message}`);
       return false;
     }
   }
 
-  let attempt = 0;
-  // eslint-disable-next-line no-constant-condition
-  while (true) {
-    attempt += 1;
+  let uri;
+  try {
+    uri = assertRemoteMongoUri(config.mongodbUri);
+  } catch (err) {
+    console.error(`[DB] ${err.message}`);
+    console.error('[DB] Set MONGO_URI to a remote MongoDB Atlas URI in server/.env or the environment.');
+    return false;
+  }
+
+  const maxAttempts = config.env === 'test' ? 1 : 3;
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     try {
-      await tryConnect();
+      await mongoose.connect(uri, {
+        serverSelectionTimeoutMS: 10000,
+        retryWrites: true,
+        retryReads: true,
+      });
       await mongoose.connection.db.admin().command({ ping: 1 });
-      console.log(`MongoDB Connected: ${mongoose.connection.host}`);
-      console.log(`Database: ${mongoose.connection.db.databaseName}`);
+      console.log(`[DB] MongoDB Atlas ready: ${mongoose.connection.host}/${mongoose.connection.db.databaseName}`);
+      console.log(`[DB] URI: ${maskUri(uri)}`);
       return true;
     } catch (err) {
-      const backoff = Math.min(30000, 3000 * attempt);
-      const reason = String(err.message || err).split('\n')[0];
-      console.error(
-        `MongoDB connection attempt ${attempt} failed (${reason}). Retrying in ${Math.round(backoff / 1000)}s…`
-      );
-      await new Promise((r) => setTimeout(r, backoff));
+      console.error(`[DB] Atlas connection attempt ${attempt}/${maxAttempts} failed: ${err.message}`);
+      if (attempt < maxAttempts) {
+        const backoffMs = 3000 * attempt;
+        console.log(`[DB] Retrying in ${backoffMs / 1000}s...`);
+        await new Promise((resolve) => setTimeout(resolve, backoffMs));
+      }
     }
   }
+
+  console.error('[DB] Could not connect to MongoDB Atlas. Check MONGO_URI, Atlas IP allowlist, and network/DNS.');
+  return false;
 };
 
 export default connectDB;

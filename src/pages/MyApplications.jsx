@@ -28,7 +28,7 @@ export default function MyApplications() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold text-slate-900">मेरे आवेदन</h1>
+      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">मेरे आवेदन</h1>
 
       {loading ? (
         <RowSkeleton count={6} />
@@ -45,7 +45,7 @@ export default function MyApplications() {
               <div key={a._id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Link to={`/jobs/${job._id}`} className="font-bold text-slate-800 hover:text-roz-orange">
+                    <Link to={`/jobs/${job._id}`} className="font-bold text-slate-800 dark:text-slate-100 hover:text-roz-orange">
                       {job.title || 'काम'}
                     </Link>
                     <span className={`badge ${st.cls}`}>{st.label}</span>

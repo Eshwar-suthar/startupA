@@ -42,7 +42,7 @@ export default function AdminBookings() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold text-slate-900">बुकिंग्स</h1>
+      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">बुकिंग्स</h1>
       {loading ? (
         <RowSkeleton count={8} />
       ) : error ? (
@@ -68,7 +68,7 @@ export default function AdminBookings() {
                 return (
                   <tr key={b._id} className="hover:bg-slate-50">
                     <td className="px-4 py-3">
-                      <p className="font-bold text-slate-800">{b.job?.title || '—'}</p>
+                      <p className="font-bold text-slate-800 dark:text-slate-100">{b.job?.title || '—'}</p>
                       <p className="text-xs text-slate-400">{formatDate(b.createdAt)}</p>
                     </td>
                     <td className="px-4 py-3">{b.worker?.name || '—'}</td>

@@ -60,19 +60,6 @@ const settingsSchema = new mongoose.Schema(
         min: 0,
       },
     },
-    // ---- Payment settings ----
-    paymentEnabled: {
-      type: Boolean,
-      default: false,
-    },
-    razorpayKeyId: {
-      type: String,
-      default: '',
-    },
-    razorpayKeySecret: {
-      type: String,
-      default: '',
-    },
     // ---- Platform ----
     platformName: {
       type: String,

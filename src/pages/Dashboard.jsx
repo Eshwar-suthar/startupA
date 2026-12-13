@@ -112,7 +112,7 @@ export default function Dashboard() {
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">
             नमस्ते, {user?.name} 👋
           </h1>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
@@ -162,7 +162,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="card p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               {isEmployer ? 'हाल के काम' : 'हाल के आवेदन'}
             </h2>
           </div>
@@ -179,7 +179,7 @@ export default function Dashboard() {
 
         <div className="card p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900">हाल की सूचनाएं</h2>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">हाल की सूचनाएं</h2>
             <Link to="/notifications" className="btn-ghost btn-sm">
               सभी देखें <ArrowRight className="h-4 w-4" />
             </Link>
@@ -195,7 +195,7 @@ export default function Dashboard() {
                       <Bell className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm text-slate-700">{n.title || n.message || 'सूचना'}</p>
+                      <p className="text-sm text-slate-700 dark:text-slate-200">{n.title || n.message || 'सूचना'}</p>
                       <p className="mt-0.5 text-xs text-slate-400">{timeAgo(n.createdAt)}</p>
                     </div>
                   </li>
@@ -239,7 +239,7 @@ function RecentList({ type, items, loading, error, onRetry }) {
           return (
             <li key={j._id} className="rounded-xl border border-slate-100 p-3">
               <div className="flex items-center justify-between gap-2">
-                <Link to={`/jobs/${j._id}`} className="font-semibold text-slate-800 hover:text-roz-orange">
+                <Link to={`/jobs/${j._id}`} className="font-semibold text-slate-800 dark:text-slate-100 hover:text-roz-orange">
                   {j.title}
                 </Link>
                 <span className={`badge shrink-0 ${st.cls}`}>{st.label}</span>
@@ -259,7 +259,7 @@ function RecentList({ type, items, loading, error, onRetry }) {
         return (
           <li key={a._id} className="rounded-xl border border-slate-100 p-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-slate-800">
+              <span className="font-semibold text-slate-800 dark:text-slate-100">
                 {a.job?.title || 'काम'}
               </span>
               <span className={`badge shrink-0 ${st.cls}`}>{st.label}</span>

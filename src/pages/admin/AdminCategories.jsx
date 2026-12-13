@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Tags, Plus, Pencil, Trash2, Save, X } from 'lucide-react'
-import { getCategories } from '../../services/categories.js'
-import { createCategory, updateCategory, deleteCategory } from '../../services/admin.js'
+import {
+  getCategories,
+  createCategory,
+  updateCategory,
+  deleteCategory,
+} from '../../services/admin.js'
 import { RowSkeleton } from '../../components/Skeleton.jsx'
 import ErrorState from '../../components/ErrorState.jsx'
 import EmptyState from '../../components/EmptyState.jsx'
@@ -80,7 +84,7 @@ export default function AdminCategories() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-extrabold text-slate-900">कैटेगरीज़</h1>
+        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">कैटेगरीज़</h1>
         <button type="button" onClick={openCreate} className="btn-primary">
           <Plus className="h-4 w-4" /> नई कैटेगरी
         </button>
@@ -100,7 +104,7 @@ export default function AdminCategories() {
                 {c.icon ? <span className="text-lg">{c.icon}</span> : <Tags className="h-5 w-5" />}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="font-bold text-slate-800">{c.name}</p>
+                <p className="font-bold text-slate-800 dark:text-slate-100">{c.name}</p>
                 <p className="truncate text-xs text-slate-400">{c.description || `${c.jobsCount || 0} काम`}</p>
               </div>
               <div className="flex shrink-0 gap-1">

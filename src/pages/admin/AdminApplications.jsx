@@ -43,7 +43,7 @@ export default function AdminApplications() {
   function decide(a, status) {
     setBusy(a._id)
     const isModeration = a.status === 'pending_admin_approval'
-    const req = isModeration ? moderateApplication(a._id, { status }) : updateApplication(a._id, { status })
+    const req = isModeration ? moderateApplication(a._id, status) : updateApplication(a._id, { status })
     req
       .then(() => {
         if (isModeration) {

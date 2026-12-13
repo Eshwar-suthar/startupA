@@ -1,4 +1,4 @@
-import jwt from 'jsonwebtoken';
+﻿import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import config from '../config/index.js';
 import ApiError from '../utils/ApiError.js';
@@ -10,16 +10,16 @@ export const protect = asyncHandler(async (req, res, next) => {
     token = req.headers.authorization.split(' ')[1];
   }
   if (!token) {
-    throw new ApiError(401, 'कृपया लॉगिन करें।');
+    throw new ApiError(401, 'Authentication required. Please log in.');
   }
 
   const decoded = jwt.verify(token, config.jwtSecret);
   const user = await User.findById(decoded.id);
   if (!user) {
-    throw new ApiError(401, 'उपयोगकर्ता नहीं मिला। कृपया फिर से लॉगिन करें।');
+    throw new ApiError(401, 'User not found. Please log in again.');
   }
   if (user.status !== 'active') {
-    throw new ApiError(403, 'आपका खाता निष्क्रिय है। कृपया सहायता से संपर्क करें।');
+    throw new ApiError(403, 'Your account is not active. Please contact support.');
   }
 
   req.user = user;
@@ -47,13 +47,13 @@ export const optionalAuth = asyncHandler(async (req, res, next) => {
 
 export const roleOf = (...roles) => (req, res, next) => {
   if (!req.user) {
-    return next(new ApiError(401, 'कृपया लॉगिन करें।'));
+    return next(new ApiError(401, 'Authentication required. Please log in.'));
   }
   if (req.user.status !== 'active') {
-    return next(new ApiError(403, 'आपका खाता निष्क्रिय है। कृपया सहायता से संपर्क करें।'));
+    return next(new ApiError(403, 'Your account is not active. Please contact support.'));
   }
   if (!roles.includes(req.user.role)) {
-    return next(new ApiError(403, 'आपके पास इस क्रिया की अनुमति नहीं है।'));
+    return next(new ApiError(403, 'You do not have permission to perform this action.'));
   }
   next();
 };

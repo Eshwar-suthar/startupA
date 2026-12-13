@@ -9,7 +9,7 @@ const serverDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
 const envTxt = fs.readFileSync(path.join(serverDir, '.env'), 'utf8')
 const env = (k) => (envTxt.split('\n').find((l) => l.startsWith(k + '=')) || '').split('=').slice(1).join('=').trim()
 
-await mongoose.connect(env('MONGODB_URI'))
+await mongoose.connect(env('MONGO_URI') || env('MONGODB_URI'))
 const db = mongoose.connection.db
 
 console.log(`database: ${db.databaseName}\n`)
