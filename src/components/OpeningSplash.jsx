@@ -69,7 +69,7 @@ export default function OpeningSplash() {
             <span className="text-3xl font-extrabold text-roz-orange">RW</span>
           ) : (
             <img
-              src="/founder.png"
+              src="/images/founder.png"
               alt="RozWork के संस्थापक"
               onError={() => setPhotoFailed(true)}
               className="h-full w-full object-cover object-top"
