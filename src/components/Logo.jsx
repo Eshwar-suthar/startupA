@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
 
-export default function Logo({ className = 'h-8 w-8' }) {
+export default function Logo({ className = 'h-9 w-9' }) {
   return (
-    <Link to="/" className="flex items-center gap-2 shrink-0" aria-label="RozWork होम">
+    <Link to="/" className="flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-roz-accent focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950" aria-label="RozWork होम">
       <span
-        className={`inline-flex items-center justify-center rounded-xl bg-roz-orange text-white font-extrabold ${className}`}
+        className={`inline-flex items-center justify-center rounded-xl bg-roz-orange font-extrabold text-white shadow-sm ring-1 ring-orange-900/10 ${className}`}
       >
         <svg
           viewBox="0 0 24 24"

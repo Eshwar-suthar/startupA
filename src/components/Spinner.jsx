@@ -1,4 +1,4 @@
-export default function Spinner({ size = 'md', className = '' }) {
+export function Spinner({ size = 'md', className = '' }) {
   const sizes = { sm: 'h-4 w-4', md: 'h-7 w-7', lg: 'h-12 w-12' }
   return (
     <svg
@@ -27,8 +27,10 @@ export default function Spinner({ size = 'md', className = '' }) {
 
 export function FullPageSpinner() {
   return (
-    <div className="min-h-[60vh] flex items-center justify-center">
+    <div className="flex min-h-[60vh] items-center justify-center">
       <Spinner size="lg" />
     </div>
   )
 }
+
+export default Spinner

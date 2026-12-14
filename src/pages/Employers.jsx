@@ -26,7 +26,7 @@ export default function Employers() {
 
   return (
     <div className="container-x py-8 sm:py-10">
-      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 sm:text-3xl">
+      <h1 className="section-title">
         नियोक्ता खोजें
       </h1>
       <p className="mt-2 max-w-2xl text-sm text-slate-500">
@@ -57,7 +57,7 @@ export default function Employers() {
                     className="h-14 w-14 rounded-full object-cover ring-2 ring-orange-100 dark:ring-orange-950"
                   />
                 ) : (
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-roz-orange to-roz-blue text-xl font-extrabold text-white">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-roz-blue text-xl font-extrabold text-white">
                     {(e.name || '?').charAt(0).toUpperCase()}
                   </div>
                 )}

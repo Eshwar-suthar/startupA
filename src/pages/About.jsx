@@ -49,7 +49,7 @@ export default function About() {
           { icon: HandCoins, title: 'सही दाम', text: 'आपके इलाके के हिसाब से सही और उचित मेहनताना।' },
         ].map((f) => (
           <div key={f.title} className="card p-6">
-            <div className="rounded-xl bg-orange-50 p-3 text-roz-orange w-fit">
+            <div className="icon-tile">
               <f.icon className="h-6 w-6" />
             </div>
             <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-slate-100">{f.title}</h3>

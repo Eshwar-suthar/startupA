@@ -112,10 +112,10 @@ export default function Dashboard() {
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">
+          <h1 className="section-title">
             नमस्ते, {user?.name} 👋
           </h1>
-          <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
+          <p className="muted mt-1 flex items-center gap-1.5">
             {isEmployer ? (
               <>
                 <Building2 className="h-4 w-4 text-roz-blue" /> नियोक्ता
@@ -126,7 +126,7 @@ export default function Dashboard() {
               </>
             )}
             {user?.isVerified ? (
-              <span className="badge bg-blue-100 text-roz-blue">
+                <span className="badge badge-info">
                 <BadgeCheck className="h-3 w-3" /> सत्यापित
               </span>
             ) : null}
@@ -160,9 +160,9 @@ export default function Dashboard() {
       )}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="card p-6">
+        <div className="card p-5 sm:p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
               {isEmployer ? 'हाल के काम' : 'हाल के आवेदन'}
             </h2>
           </div>
@@ -177,9 +177,9 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="card p-6">
+        <div className="card p-5 sm:p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">हाल की सूचनाएं</h2>
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">हाल की सूचनाएं</h2>
             <Link to="/notifications" className="btn-ghost btn-sm">
               सभी देखें <ArrowRight className="h-4 w-4" />
             </Link>
@@ -190,13 +190,13 @@ export default function Dashboard() {
             ) : notifications.length ? (
               <ul className="space-y-2">
                 {notifications.map((n) => (
-                  <li key={n._id} className="flex items-start gap-3 rounded-xl border border-slate-100 p-3">
-                    <div className="mt-0.5 rounded-lg bg-orange-50 p-1.5 text-roz-orange">
+                  <li key={n._id} className="list-row flex items-start gap-3">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-roz-orange dark:bg-orange-950/50 dark:text-orange-300">
                       <Bell className="h-4 w-4" />
-                    </div>
+                    </span>
                     <div className="min-w-0">
-                      <p className="text-sm text-slate-700 dark:text-slate-200">{n.title || n.message || 'सूचना'}</p>
-                      <p className="mt-0.5 text-xs text-slate-400">{timeAgo(n.createdAt)}</p>
+                      <p className="text-sm font-medium text-slate-700 dark:text-slate-200">{n.title || n.message || 'सूचना'}</p>
+                      <p className="mt-0.5 text-xs text-slate-400 dark:text-slate-500">{timeAgo(n.createdAt)}</p>
                     </div>
                   </li>
                 ))}
@@ -237,14 +237,14 @@ function RecentList({ type, items, loading, error, onRetry }) {
         {items.map((j) => {
           const st = statusBadge('job', j.status)
           return (
-            <li key={j._id} className="rounded-xl border border-slate-100 p-3">
+            <li key={j._id} className="list-row">
               <div className="flex items-center justify-between gap-2">
                 <Link to={`/jobs/${j._id}`} className="font-semibold text-slate-800 dark:text-slate-100 hover:text-roz-orange">
                   {j.title}
                 </Link>
                 <span className={`badge shrink-0 ${st.cls}`}>{st.label}</span>
               </div>
-              <p className="mt-1 text-xs text-slate-400">{formatINR(j.price)} · {timeAgo(j.createdAt)}</p>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{formatINR(j.price)} · {timeAgo(j.createdAt)}</p>
             </li>
           )
         })}
@@ -257,14 +257,14 @@ function RecentList({ type, items, loading, error, onRetry }) {
       {items.map((a) => {
         const st = statusBadge('application', a.status)
         return (
-          <li key={a._id} className="rounded-xl border border-slate-100 p-3">
+          <li key={a._id} className="list-row">
             <div className="flex items-center justify-between gap-2">
               <span className="font-semibold text-slate-800 dark:text-slate-100">
                 {a.job?.title || 'काम'}
               </span>
               <span className={`badge shrink-0 ${st.cls}`}>{st.label}</span>
             </div>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               {a.job?.price ? formatINR(a.job.price) : ''} · {timeAgo(a.createdAt)}
             </p>
           </li>

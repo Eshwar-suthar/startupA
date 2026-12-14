@@ -62,7 +62,7 @@ export default function AdminApplications() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">आवेदन प्रबंधन</h1>
+      <h1 className="section-title">आवेदन प्रबंधन</h1>
 
       <div className="flex flex-wrap gap-2">
         {FILTERS.map((f) => (

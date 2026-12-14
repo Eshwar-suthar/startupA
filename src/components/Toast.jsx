@@ -2,10 +2,10 @@ import { CheckCircle2, Info, XCircle, AlertTriangle, X } from 'lucide-react'
 import { useToast } from '../context/ToastContext.jsx'
 
 const styles = {
-  success: 'border-emerald-200 text-emerald-800',
-  error: 'border-red-200 text-red-800',
-  info: 'border-blue-200 text-blue-800',
-  warning: 'border-amber-200 text-amber-800',
+  success: 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200',
+  error: 'border-red-200 bg-red-50 text-red-800 dark:border-red-800 dark:bg-red-950/70 dark:text-red-200',
+  info: 'border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-800 dark:bg-blue-950/70 dark:text-blue-200',
+  warning: 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/70 dark:text-amber-200',
 }
 
 const icons = {
@@ -32,14 +32,14 @@ export default function Toast() {
         return (
           <div
             key={t.id}
-            className={`flex items-start gap-3 rounded-xl border bg-white p-4 shadow-lg ${style}`}
+            className={`flex items-start gap-3 rounded-xl border p-4 shadow-lift ring-1 ring-black/5 ${style}`}
           >
             <Icon className="mt-0.5 h-5 w-5 shrink-0" />
             <p className="flex-1 text-sm font-medium">{t.message}</p>
             <button
               type="button"
               onClick={() => dismiss(t.id)}
-              className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+              className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-black/5 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-roz-accent dark:hover:text-slate-200"
               aria-label="बंद करें"
             >
               <X className="h-4 w-4" />

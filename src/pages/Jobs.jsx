@@ -73,13 +73,17 @@ export default function Jobs() {
 
   return (
     <div className="container-x py-8 sm:py-10">
-      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 sm:text-3xl">काम खोजें</h1>
-      <p className="mt-1 text-sm text-slate-500">
-        अपने शहर के आस-पास उपलब्ध स्थानीय काम ढूंढें।
-      </p>
+      <div className="reveal">
+        <p className="eyebrow">काम खोजें</p>
+        <h1 className="section-title mt-1">अपने पास का काम पाएं</h1>
+        <p className="muted mt-1">
+          अपने शहर के आस-पास उपलब्ध स्थानीय काम ढूंढें।
+        </p>
+      </div>
 
       <form
-        className="card mt-6 flex flex-col gap-3 p-4 sm:flex-row sm:items-center"
+        className="card reveal mt-6 flex flex-col gap-3 p-4 sm:flex-row sm:items-center"
+        style={{ '--reveal-delay': '70ms' }}
         onSubmit={(e) => {
           e.preventDefault()
           updateParams({
@@ -119,7 +123,7 @@ export default function Jobs() {
 
       {(search || category || location) ? (
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="text-sm text-slate-500">फ़िल्टर:</span>
+          <span className="muted font-semibold">फ़िल्टर:</span>
           {[
             { label: search, onClear: () => updateParams({ search: '', page: 1 }) },
             { label: category, onClear: () => updateParams({ category: '', page: 1 }) },
@@ -131,7 +135,8 @@ export default function Jobs() {
                 key={f.label}
                 type="button"
                 onClick={f.onClear}
-                className="badge border border-roz-orange bg-orange-50 text-roz-orange hover:bg-orange-100"
+                className="badge badge-accent gap-1.5 transition-colors hover:bg-orange-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-roz-accent focus-visible:ring-offset-2 dark:hover:bg-orange-900/50 dark:focus-visible:ring-offset-slate-950"
+                aria-label={`${f.label} फ़िल्टर हटाएं`}
               >
                 {f.label}
                 <X className="h-3 w-3" />
@@ -152,6 +157,7 @@ export default function Jobs() {
           </div>
         ) : jobs.length ? (
           <>
+            <p className="muted mb-3">{totalItems || jobs.length} काम मिले</p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {jobs.map((j) => (
                 <JobCard key={j._id} job={j} />

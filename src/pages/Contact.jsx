@@ -74,7 +74,7 @@ export default function Contact() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
-              {errors.name ? <p className="mt-1 text-xs text-red-600">{errors.name}</p> : null}
+              {errors.name ? <p className="field-error">{errors.name}</p> : null}
             </div>
             <div>
               <label className="label" htmlFor="cemail">ईमेल</label>
@@ -85,7 +85,7 @@ export default function Contact() {
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
               />
-              {errors.email ? <p className="mt-1 text-xs text-red-600">{errors.email}</p> : null}
+              {errors.email ? <p className="field-error">{errors.email}</p> : null}
             </div>
             <div>
               <label className="label" htmlFor="cmsg">संदेश</label>
@@ -97,7 +97,7 @@ export default function Contact() {
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
               />
-              {errors.message ? <p className="mt-1 text-xs text-red-600">{errors.message}</p> : null}
+              {errors.message ? <p className="field-error">{errors.message}</p> : null}
             </div>
             <button type="submit" className="btn-primary w-full">
               <Send className="h-4 w-4" />

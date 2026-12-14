@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { FullPageSpinner } from './components/Spinner.jsx'
 import Toast from './components/Toast.jsx'
+import OpeningSplash from './components/OpeningSplash.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import PublicLayout from './layouts/PublicLayout.jsx'
 import DashboardLayout from './layouts/DashboardLayout.jsx'
@@ -51,6 +52,7 @@ const withSuspense = (el) => <Suspense fallback={<FullPageSpinner />}>{el}</Susp
 export default function App() {
   return (
     <>
+      <OpeningSplash />
       <Toast />
 
       <Routes>

@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <div className="container-x flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
       <p className="text-7xl font-extrabold text-roz-orange">404</p>
-      <h1 className="mt-4 text-2xl font-extrabold text-slate-900 dark:text-slate-100">पेज नहीं मिला</h1>
+      <h1 className="section-title mt-4">पेज नहीं मिला</h1>
       <p className="mt-2 max-w-md text-slate-500">
         आप जिस पेज की तलाश कर रहे हैं वह मौजूद नहीं है या हटा दिया गया है।
       </p>

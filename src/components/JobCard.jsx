@@ -21,21 +21,21 @@ export default function JobCard({ job }) {
         .filter(Boolean)
 
   return (
-    <article className="card flex flex-col p-5 transition-shadow hover:shadow-md">
+    <article className="card card-interactive flex flex-col p-5">
       <div className="flex items-start justify-between gap-2">
-        <span className="badge border border-orange-100 bg-orange-50 text-roz-orange dark:border-orange-900 dark:bg-orange-950 dark:text-orange-300">
+        <span className="badge badge-accent">
           {job.category?.name || job.category || 'सामान्य'}
         </span>
         {job.status ? <span className={`badge ${st.cls}`}>{st.label}</span> : null}
       </div>
 
       <h3 className="mt-3 text-base font-bold leading-snug text-slate-900 dark:text-slate-100">
-        <Link to={`/jobs/${job._id}`} className="hover:text-roz-orange">
+        <Link to={`/jobs/${job._id}`} className="title-link">
           {job.title}
         </Link>
       </h3>
 
-      <p className="mt-1 line-clamp-2 text-sm text-slate-500 dark:text-slate-400">{job.description}</p>
+      <p className="muted mt-1 line-clamp-2">{job.description}</p>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-slate-600 dark:text-slate-300">
         <span className="inline-flex items-center gap-1 capitalize">
@@ -60,7 +60,7 @@ export default function JobCard({ job }) {
       {skillList.length ? (
         <div className="mt-3 flex flex-wrap gap-1.5">
           {skillList.slice(0, 3).map((s, i) => (
-            <span key={`${s}-${i}`} className="badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            <span key={`${s}-${i}`} className="badge badge-neutral">
               {s}
             </span>
           ))}
@@ -77,7 +77,7 @@ export default function JobCard({ job }) {
         </p>
       ) : null}
 
-      <div className="mt-4 flex gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+      <div className="mt-4 flex gap-2 border-t border-slate-200/70 pt-4 dark:border-slate-800">
         <Link to={`/jobs/${job._id}`} className="btn-outline btn-sm flex-1">
           विवरण देखें
         </Link>

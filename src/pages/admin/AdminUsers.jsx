@@ -83,7 +83,7 @@ export default function AdminUsers() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">यूज़र प्रबंधन</h1>
+      <h1 className="section-title">यूज़र प्रबंधन</h1>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="flex gap-1 rounded-xl border border-slate-200 bg-white p-1">

@@ -24,17 +24,17 @@ function SidebarLink({ to, icon: Icon, label, badge, onClick }) {
       to={to}
       onClick={onClick}
       className={({ isActive }) =>
-        `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
+        `nav-link flex items-center gap-3 ${
           isActive
-            ? 'bg-roz-orange text-white'
-            : 'text-slate-600 hover:bg-orange-50 hover:text-roz-orange dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-roz-orange'
+            ? 'bg-orange-50 text-roz-orange ring-1 ring-inset ring-orange-500/10 dark:bg-orange-950/40 dark:text-orange-300 dark:ring-orange-400/10'
+            : ''
         }`
       }
     >
       <Icon className="h-5 w-5 shrink-0" />
       <span className="truncate">{label}</span>
       {badge?.current > 0 ? (
-        <span className="ml-auto rounded-full bg-roz-orange px-2 py-0.5 text-[10px] font-bold text-white">
+        <span className="badge badge-accent ml-auto">
           {badge.current > 9 ? '9+' : badge.current}
         </span>
       ) : null}
@@ -100,7 +100,7 @@ export default function DashboardLayout() {
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50 dark:hover:bg-red-950"
+          className="nav-link flex w-full items-center gap-3 text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/60"
         >
           <LogOut className="h-5 w-5" />
           लॉग आउट
@@ -110,15 +110,15 @@ export default function DashboardLayout() {
   )
 
   return (
-    <div className="min-h-screen bg-slate-100 dark:bg-slate-950">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-slate-200 bg-white lg:flex dark:border-slate-800 dark:bg-slate-900">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-slate-200/80 bg-white shadow-sm lg:flex dark:border-slate-800 dark:bg-slate-900">
         {sidebar}
       </aside>
 
       {open ? (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="absolute inset-0 bg-slate-900/50"
+            className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"
             onClick={() => setOpen(false)}
           />
           <aside className="absolute inset-y-0 left-0 flex w-72 flex-col bg-white shadow-xl dark:bg-slate-900">
@@ -128,24 +128,24 @@ export default function DashboardLayout() {
       ) : null}
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200 bg-white px-4 dark:border-slate-800 dark:bg-slate-900">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur-md sm:px-6 dark:border-slate-800 dark:bg-slate-900/90">
           <button
             type="button"
-            className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:hidden"
+            className="icon-btn lg:hidden"
             onClick={() => setOpen(true)}
             aria-label="मेनू खोलें"
           >
             <Menu className="h-6 w-6" />
           </button>
-          <h1 className="hidden text-sm font-semibold text-slate-500 dark:text-slate-400 sm:block">
+          <h1 className="hidden text-xs font-semibold uppercase tracking-wide text-slate-500 sm:block dark:text-slate-400">
             {role === 'employer' ? 'नियोक्ता' : 'मज़दूर'} पैनल ·{' '}
-            <span className="text-slate-800 dark:text-slate-100">{user?.name}</span>
+            <span className="text-sm font-bold normal-case tracking-normal text-slate-900 dark:text-slate-100">{user?.name}</span>
           </h1>
           <div className="ml-auto flex items-center gap-2">
             <ThemeToggle />
           </div>
         </header>
-        <main className="p-4 sm:p-6 lg:p-8">
+        <main className="mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>

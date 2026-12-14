@@ -42,7 +42,7 @@ export default function AdminBookings() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">बुकिंग्स</h1>
+      <h1 className="section-title">बुकिंग्स</h1>
       {loading ? (
         <RowSkeleton count={8} />
       ) : error ? (

@@ -121,7 +121,7 @@ export default function Profile() {
     <div className="max-w-2xl space-y-6">
       <div className="card p-6">
         <div className="flex items-center gap-4">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-roz-orange to-roz-blue text-2xl font-extrabold text-white">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-roz-blue text-2xl font-extrabold text-white">
             {(form.name || user?.name || '?').charAt(0).toUpperCase()}
           </div>
           <div>
@@ -151,9 +151,9 @@ export default function Profile() {
                 {bookings.map((b) => {
                   const st = statusBadge('booking', b.status)
                   return (
-                    <li key={b._id} className="flex items-center justify-between gap-2 rounded-xl border border-slate-100 p-3">
+                    <li key={b._id} className="list-row flex items-center justify-between gap-2">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-roz-orange to-roz-blue text-sm font-extrabold text-white">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-roz-blue text-sm font-extrabold text-white">
                           {(b.worker?.name || '?').charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">
@@ -193,7 +193,7 @@ export default function Profile() {
               value={form.name || ''}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
             />
-            {errors.name ? <p className="mt-1 text-xs text-red-600">{errors.name}</p> : null}
+            {errors.name ? <p className="field-error">{errors.name}</p> : null}
           </div>
           <div>
             <label className="label" htmlFor="p-mobile">
@@ -207,7 +207,7 @@ export default function Profile() {
               disabled
               title="मोबाइल नंबर अपडेट नहीं किया जा सकता।"
             />
-            {errors.mobile ? <p className="mt-1 text-xs text-red-600">{errors.mobile}</p> : null}
+            {errors.mobile ? <p className="field-error">{errors.mobile}</p> : null}
           </div>
           <div>
             <label className="label" htmlFor="p-email">
@@ -244,7 +244,7 @@ export default function Profile() {
                   value={form.skills || ''}
                   onChange={(e) => setForm({ ...form, skills: e.target.value })}
                 />
-                {errors.skills ? <p className="mt-1 text-xs text-red-600">{errors.skills}</p> : null}
+                {errors.skills ? <p className="field-error">{errors.skills}</p> : null}
               </div>
               <div>
                 <label className="label" htmlFor="p-exp">
@@ -290,7 +290,7 @@ export default function Profile() {
           />
         </div>
 
-        <div className="flex justify-end border-t border-slate-100 pt-4">
+        <div className="flex justify-end border-t border-slate-200/80 pt-4 dark:border-slate-800">
           <button type="submit" disabled={saving} className="btn-primary">
             <Save className="h-4 w-4" />
             {saving ? 'सेव हो रहा है…' : 'प्रोफ़ाइल सेव करें'}

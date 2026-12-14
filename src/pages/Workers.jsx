@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { getWorkers } from '../services/workers.js'
 import WorkerCard from '../components/WorkerCard.jsx'
-import { CardGridSkeleton } from '../components/Skeleton.jsx'
+import { WorkerGridSkeleton } from '../components/Skeleton.jsx'
 import ErrorState from '../components/ErrorState.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import Pagination from '../components/Pagination.jsx'
@@ -54,13 +54,17 @@ export default function Workers() {
 
   return (
     <div className="container-x py-8 sm:py-10">
-      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 sm:text-3xl">मज़दूर खोजें</h1>
-      <p className="mt-1 text-sm text-slate-500">
-        अपने काम के लिए भरोसेमंद और अनुभवी मज़दूर ढूंढें।
-      </p>
+      <div className="reveal">
+        <p className="eyebrow">मज़दूर खोजें</p>
+        <h1 className="section-title mt-1">सही मज़दूर से जुड़ें</h1>
+        <p className="muted mt-1">
+          अपने काम के लिए भरोसेमंद और अनुभवी मज़दूर ढूंढें।
+        </p>
+      </div>
 
       <form
-        className="card mt-6 flex flex-col gap-3 p-4 sm:flex-row sm:items-center"
+        className="card reveal mt-6 flex flex-col gap-3 p-4 sm:flex-row sm:items-center"
+        style={{ '--reveal-delay': '70ms' }}
         onSubmit={(e) => {
           e.preventDefault()
           updateParams({
@@ -85,18 +89,15 @@ export default function Workers() {
         <button type="submit" className="btn-primary">खोजें</button>
       </form>
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        <span className="text-xs text-slate-400">लोकप्रिय कौशल:</span>
+      <div className="reveal mt-4 flex flex-wrap items-center gap-2" style={{ '--reveal-delay': '110ms' }}>
+        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">लोकप्रिय कौशल:</span>
         {SKILLS.slice(0, 8).map((s) => (
           <button
             key={s}
             type="button"
             onClick={() => updateParams({ skill: skill === s ? '' : s, page: 1 })}
-            className={`badge border transition-colors ${
-              skill === s
-                ? 'border-roz-orange bg-roz-orange text-white'
-                : 'border-slate-200 bg-white text-slate-600 hover:border-roz-orange hover:text-roz-orange'
-            }`}
+            className={`chip ${skill === s ? 'chip-active' : ''}`}
+            aria-pressed={skill === s}
           >
             {s}
           </button>
@@ -105,16 +106,17 @@ export default function Workers() {
 
       <div className="mt-6">
         {loading ? (
-          <CardGridSkeleton count={12} />
+          <WorkerGridSkeleton count={12} />
         ) : error ? (
           <div className="card">
             <ErrorState message={error} onRetry={load} />
           </div>
         ) : workers.length ? (
           <>
+            <p className="muted mb-3">{totalItems || workers.length} मज़दूर मिले</p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {workers.map((w) => (
-                <WorkerCard key={w._id} worker={w} />
+              {workers.map((w, i) => (
+                <WorkerCard key={w._id} worker={w} index={i} />
               ))}
             </div>
             <Pagination

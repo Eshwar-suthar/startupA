@@ -68,7 +68,7 @@ export default function AdminJobs() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">काम प्रबंधन</h1>
+      <h1 className="section-title">काम प्रबंधन</h1>
 
       {loading ? (
         <RowSkeleton count={10} />

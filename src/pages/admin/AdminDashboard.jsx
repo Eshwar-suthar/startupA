@@ -27,7 +27,7 @@ export default function AdminDashboard() {
   if (loading)
     return (
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">एडमिन डैशबोर्ड</h1>
+        <h1 className="section-title">एडमिन डैशबोर्ड</h1>
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
           <RowSkeleton count={5} />
         </div>
@@ -59,7 +59,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">एडमिन डैशबोर्ड</h1>
+      <h1 className="section-title">एडमिन डैशबोर्ड</h1>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {cards.map((c) => (

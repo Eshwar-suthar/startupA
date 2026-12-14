@@ -61,7 +61,7 @@ export default function Register() {
         <Logo />
       </header>
       <main className="flex flex-1 items-center justify-center px-4 py-10">
-        <div className="grid w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-slate-900 dark:ring-1 dark:ring-slate-800 lg:grid-cols-2">
+        <div className="card grid w-full max-w-4xl overflow-hidden lg:grid-cols-2">
           <div className="relative hidden lg:block">
             <img
               src="/images/register-hero.jpg"
@@ -77,8 +77,8 @@ export default function Register() {
             </div>
           </div>
 
-          <div className="p-8">
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">नया अकाउंट बनाएं</h1>
+          <div className="p-6 sm:p-8">
+            <h1 className="section-title">नया अकाउंट बनाएं</h1>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               कुछ ही मिनटों में RozWork से जुड़ें — बिल्कुल मुफ़्त।
             </p>
@@ -121,7 +121,7 @@ export default function Register() {
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   autoComplete="name"
                 />
-                {errors.name ? <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.name}</p> : null}
+                {errors.name ? <p className="field-error">{errors.name}</p> : null}
               </div>
               <div>
                 <label className="label" htmlFor="rmobile">मोबाइल नंबर</label>
@@ -136,7 +136,7 @@ export default function Register() {
                   onChange={(e) => setForm({ ...form, mobile: e.target.value.replace(/\D/g, '') })}
                   autoComplete="tel"
                 />
-                {errors.mobile ? <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.mobile}</p> : null}
+                {errors.mobile ? <p className="field-error">{errors.mobile}</p> : null}
               </div>
               <div>
                 <label className="label" htmlFor="remail">ईमेल</label>
@@ -149,7 +149,7 @@ export default function Register() {
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   autoComplete="email"
                 />
-                {errors.email ? <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.email}</p> : null}
+                {errors.email ? <p className="field-error">{errors.email}</p> : null}
               </div>
               <div>
                 <label className="label" htmlFor="rpassword">पासवर्ड</label>
@@ -172,10 +172,10 @@ export default function Register() {
                     {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
-                {errors.password ? <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.password}</p> : null}
+                {errors.password ? <p className="field-error">{errors.password}</p> : null}
               </div>
               {errors.form ? (
-                <p className="rounded-xl bg-red-50 px-3 py-2 text-xs text-red-600 dark:bg-red-950 dark:text-red-300">{errors.form}</p>
+                <p className="field-error rounded-lg bg-red-50 px-3 py-2 dark:bg-red-950/60">{errors.form}</p>
               ) : null}
               <button type="submit" disabled={submitting} className="btn-primary w-full">
                 <UserPlus className="h-4 w-4" />

@@ -28,7 +28,7 @@ export default function MyApplications() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">मेरे आवेदन</h1>
+      <h1 className="section-title">मेरे आवेदन</h1>
 
       {loading ? (
         <RowSkeleton count={6} />

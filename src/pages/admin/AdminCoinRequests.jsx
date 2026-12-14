@@ -50,7 +50,7 @@ export default function AdminCoinRequests() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">सिक्का अनुरोध</h1>
+        <h1 className="section-title">सिक्का अनुरोध</h1>
         <div className="flex items-center gap-2">
           {[
             { value: 'pending', label: 'लंबित' },

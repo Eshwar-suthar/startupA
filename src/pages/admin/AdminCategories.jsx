@@ -84,7 +84,7 @@ export default function AdminCategories() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">कैटेगरीज़</h1>
+        <h1 className="section-title">कैटेगरीज़</h1>
         <button type="button" onClick={openCreate} className="btn-primary">
           <Plus className="h-4 w-4" /> नई कैटेगरी
         </button>
@@ -139,7 +139,7 @@ export default function AdminCategories() {
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
             />
-            {formError.name ? <p className="mt-1 text-xs text-red-600">{formError.name}</p> : null}
+            {formError.name ? <p className="field-error">{formError.name}</p> : null}
           </div>
           <div>
             <label className="label" htmlFor="cat-icon">आइकन (इमोजी)</label>

@@ -36,11 +36,11 @@ export default function ForgotPassword() {
         <Logo />
       </header>
       <main className="flex flex-1 items-center justify-center px-4 py-10">
-        <div className="card w-full max-w-md p-8">
+        <div className="card w-full max-w-md p-6 sm:p-8">
           <Link to="/login" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-roz-orange dark:text-slate-400">
             <ArrowLeft className="h-4 w-4" /> वापस लॉगिन
           </Link>
-          <h1 className="mt-4 text-2xl font-extrabold text-slate-900 dark:text-slate-100">पासवर्ड भूल गए?</h1>
+          <h1 className="section-title mt-4">पासवर्ड भूल गए?</h1>
 
           {result ? (
             <div className="mt-6 space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-5 dark:border-amber-900 dark:bg-amber-950">
@@ -91,7 +91,7 @@ export default function ForgotPassword() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
-                  {error ? <p className="mt-1 text-xs text-red-600 dark:text-red-400">{error}</p> : null}
+                  {error ? <p className="field-error">{error}</p> : null}
                 </div>
                 <button type="submit" disabled={submitting} className="btn-primary w-full">
                   <Send className="h-4 w-4" />

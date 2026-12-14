@@ -30,7 +30,7 @@ export default function Help() {
 
   return (
     <div className="container-x py-10 sm:py-14">
-      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100">मदद केंद्र</h1>
+      <h1 className="section-title">मदद केंद्र</h1>
       <p className="mt-2 text-slate-600">अक्सर पूछे जाने वाले सवाल और सुरक्षा दिशा-निर्देश।</p>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">

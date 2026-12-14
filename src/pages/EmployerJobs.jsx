@@ -69,7 +69,7 @@ export default function EmployerJobs() {
               className="h-16 w-16 rounded-full object-cover ring-2 ring-orange-100 dark:ring-orange-950"
             />
           ) : (
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-roz-orange to-roz-blue text-2xl font-extrabold text-white">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-roz-blue text-2xl font-extrabold text-white">
               {(employer?.name || '?').charAt(0).toUpperCase()}
             </div>
           )}

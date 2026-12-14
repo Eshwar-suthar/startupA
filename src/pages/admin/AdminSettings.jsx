@@ -110,7 +110,7 @@ export default function AdminSettings() {
   if (!available) {
     return (
       <div className="card p-6">
-        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">एडमिन सेटिंग्स</h1>
+        <h1 className="section-title">एडमिन सेटिंग्स</h1>
         <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-700 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300">
           सेटिंग्स एंडपॉइंट अभी उपलब्ध नहीं है।
         </div>
@@ -120,7 +120,7 @@ export default function AdminSettings() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">एडमिन सेटिंग्स</h1>
+      <h1 className="section-title">एडमिन सेटिंग्स</h1>
 
       <form onSubmit={handleSave} className="space-y-6">
         <Section icon={Building2} title="प्लेटफ़ॉर्म">

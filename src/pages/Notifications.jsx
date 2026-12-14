@@ -176,7 +176,7 @@ export default function Notifications() {
   return (
     <div className="max-w-3xl space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">सूचनाएं</h1>
+        <h1 className="section-title">सूचनाएं</h1>
         <div className="flex gap-2">
           <button type="button" onClick={load} className="btn-ghost btn-sm" aria-label="रिफ्रेश">
             <RefreshCw className="h-4 w-4" />

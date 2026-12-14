@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 export default function Privacy() {
   return (
     <div className="container-x py-10 sm:py-14 max-w-3xl">
-      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100">गोपनीयता नीति</h1>
+      <h1 className="section-title">गोपनीयता नीति</h1>
       <p className="mt-2 text-sm text-slate-500">अंतिम अपडेट: जनवरी 2026</p>
       <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-600">
         <p>

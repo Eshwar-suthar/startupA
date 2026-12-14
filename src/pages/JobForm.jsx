@@ -123,7 +123,7 @@ export default function JobForm() {
       </Link>
 
       <form onSubmit={handleSubmit} className="card space-y-5 p-6">
-        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">
+        <h1 className="section-title">
           {isEdit ? 'काम संपादित करें' : 'नया काम पोस्ट करें'}
         </h1>
 
@@ -136,7 +136,7 @@ export default function JobForm() {
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
           />
-          {errors.title ? <p className="mt-1 text-xs text-red-600">{errors.title}</p> : null}
+          {errors.title ? <p className="field-error">{errors.title}</p> : null}
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -155,7 +155,7 @@ export default function JobForm() {
                 </option>
               ))}
             </select>
-            {errors.category ? <p className="mt-1 text-xs text-red-600">{errors.category}</p> : null}
+            {errors.category ? <p className="field-error">{errors.category}</p> : null}
           </div>
           <div>
             <label className="label" htmlFor="j-loc">जगह / शहर</label>
@@ -178,7 +178,7 @@ export default function JobForm() {
               value={form.price}
               onChange={(e) => setForm({ ...form, price: e.target.value })}
             />
-            {errors.price ? <p className="mt-1 text-xs text-red-600">{errors.price}</p> : null}
+            {errors.price ? <p className="field-error">{errors.price}</p> : null}
           </div>
           <div>
             <label className="label" htmlFor="j-unit">दाम की इकाई</label>
@@ -256,7 +256,7 @@ export default function JobForm() {
           </button>
         </div>
 
-        <div className="flex justify-end gap-2 border-t border-slate-100 pt-4">
+        <div className="flex justify-end gap-2 border-t border-slate-200/80 pt-4 dark:border-slate-800">
           <button type="button" onClick={() => navigate(-1)} className="btn-outline">
             रद्द करें
           </button>

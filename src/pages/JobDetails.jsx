@@ -91,7 +91,7 @@ export default function JobDetails() {
 
   return (
     <div className="container-x py-8 sm:py-10">
-      <Link to="/jobs" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-roz-orange dark:text-slate-400">
+      <Link to="/jobs" className="title-link inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400">
         <ArrowLeft className="h-4 w-4" />
         सभी काम
       </Link>
@@ -99,19 +99,19 @@ export default function JobDetails() {
       <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="card p-6 lg:col-span-2">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge className="border border-orange-100 bg-orange-50 text-roz-orange dark:border-orange-900 dark:bg-orange-950 dark:text-orange-300">
+            <Badge className="badge-accent">
               {job.category?.name || job.category || 'सामान्य'}
             </Badge>
             {job.status ? <Badge className={st.cls}>{st.label}</Badge> : null}
           </div>
-          <h1 className="mt-3 text-2xl font-extrabold text-slate-900 dark:text-slate-100 sm:text-3xl">
+          <h1 className="section-title mt-3">
             {job.title}
           </h1>
 
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600 dark:text-slate-300">
             <span className="inline-flex items-center gap-1.5">
               <IndianRupee className="h-4 w-4 text-roz-orange" />
-              <strong className="text-lg text-slate-900 dark:text-slate-100">{formatINR(job.price)}</strong>
+              <strong className="text-lg font-extrabold tabular-nums text-slate-900 dark:text-slate-100">{formatINR(job.price)}</strong>
               {job.unit ? <span className="text-slate-400 dark:text-slate-500">/{job.unit}</span> : null}
             </span>
             {job.location ? (
@@ -130,19 +130,19 @@ export default function JobDetails() {
 
           {skillList.length ? (
             <div className="mt-5">
-              <h2 className="text-sm font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+              <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
                 आवश्यक कौशल
               </h2>
               <div className="mt-2 flex flex-wrap gap-2">
                 {skillList.map((s, i) => (
-                  <Badge key={`${s}-${i}`} className="bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">{s}</Badge>
+                  <Badge key={`${s}-${i}`} className="badge-neutral">{s}</Badge>
                 ))}
               </div>
             </div>
           ) : null}
 
           <div className="mt-6 border-t border-slate-100 pt-6 dark:border-slate-800">
-            <h2 className="text-sm font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+            <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
               काम का विवरण
             </h2>
             <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700 dark:text-slate-300">
@@ -152,7 +152,7 @@ export default function JobDetails() {
 
           {job.requirements?.length ? (
             <div className="mt-6 border-t border-slate-100 pt-6 dark:border-slate-800">
-              <h2 className="text-sm font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+              <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
                 आवश्यकताएं
               </h2>
               <ul className="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300">
@@ -175,11 +175,11 @@ export default function JobDetails() {
 
         <div className="space-y-6">
           <div className="card p-6">
-            <h2 className="text-sm font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+            <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
               नियोक्ता
             </h2>
             <div className="mt-3 flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-roz-orange to-roz-blue text-lg font-extrabold text-white">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-roz-blue text-lg font-extrabold text-white">
                 {(job.employer?.name || '?').charAt(0).toUpperCase()}
               </div>
               <div>
@@ -193,13 +193,13 @@ export default function JobDetails() {
               </div>
             </div>
             {job.employer?.mobile ? (
-              <p className="mt-4 flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              <p className="surface mt-4 flex items-center gap-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200">
                 <Phone className="h-4 w-4 text-roz-blue" />
                 {job.employer.mobile}
               </p>
             ) : null}
             {job.employer?.city ? (
-              <p className="mt-2 flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-sm text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              <p className="surface mt-2 flex items-center gap-2 rounded-xl text-sm text-slate-600 dark:text-slate-300">
                 <MapPin className="h-4 w-4 text-roz-blue" />
                 {job.employer.city}
               </p>

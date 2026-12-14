@@ -10,7 +10,7 @@ function initial(name) {
   return (name || '?').trim().charAt(0).toUpperCase()
 }
 
-export default function WorkerCard({ worker }) {
+export default function WorkerCard({ worker, index = 0 }) {
   const { user } = useAuth()
   const { showToast } = useToast()
   const navigate = useNavigate()
@@ -35,13 +35,16 @@ export default function WorkerCard({ worker }) {
   }
 
   return (
-    <article className="card flex flex-col items-center p-6 text-center transition-shadow hover:shadow-md">
+    <article
+      className="card card-interactive reveal flex h-full flex-col items-center p-6 text-center"
+      style={{ '--reveal-delay': `${Math.min(index, 7) * 55}ms` }}
+    >
       <div className="relative">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-roz-orange to-roz-blue text-2xl font-extrabold text-white">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-roz-blue text-2xl font-extrabold text-white ring-4 ring-orange-50 dark:ring-slate-800">
           {initial(worker.name)}
         </div>
         <span
-          className={`absolute -bottom-1 -right-1 h-4 w-4 rounded-full border-2 border-white dark:border-slate-900 ${
+          className={`absolute -bottom-1 -right-1 h-4 w-4 rounded-full ring-2 ring-white dark:ring-slate-900 ${
             isAvailable ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-600'
           }`}
           title={isAvailable ? 'उपलब्ध' : 'उपलब्ध नहीं'}
@@ -49,7 +52,7 @@ export default function WorkerCard({ worker }) {
       </div>
 
       <h3 className="mt-3 text-base font-bold text-slate-900 dark:text-slate-100">
-        <Link to={`/workers/${worker._id}`} className="hover:text-roz-orange">
+        <Link to={`/workers/${worker._id}`} className="title-link">
           {worker.name}
         </Link>
       </h3>
@@ -89,13 +92,7 @@ export default function WorkerCard({ worker }) {
         </div>
       </div>
 
-      <span
-        className={`badge mt-3 ${
-          isAvailable
-            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-            : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300'
-        }`}
-      >
+      <span className={`badge mt-3 ${isAvailable ? 'badge-success' : 'badge-neutral'}`}>
         {isAvailable ? 'उपलब्ध' : 'व्यस्त'}
       </span>
 

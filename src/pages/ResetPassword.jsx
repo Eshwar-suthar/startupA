@@ -47,8 +47,8 @@ export default function ResetPassword() {
         <Logo />
       </header>
       <main className="flex flex-1 items-center justify-center px-4 py-10">
-        <div className="card w-full max-w-md p-8">
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">नया पासवर्ड सेट करें</h1>
+        <div className="card w-full max-w-md p-6 sm:p-8">
+          <h1 className="section-title">नया पासवर्ड सेट करें</h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">अपना नया पासवर्ड दर्ज करें।</p>
 
           {!token ? (
@@ -72,7 +72,7 @@ export default function ResetPassword() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
-                  {errors.email ? <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.email}</p> : null}
+                  {errors.email ? <p className="field-error">{errors.email}</p> : null}
                 </div>
               ) : null}
               <div>
@@ -95,7 +95,7 @@ export default function ResetPassword() {
                     {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
-                {errors.password ? <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.password}</p> : null}
+                {errors.password ? <p className="field-error">{errors.password}</p> : null}
               </div>
               <div>
                 <label className="label" htmlFor="rp-confirm">पासवर्ड फिर से लिखें</label>
@@ -107,10 +107,10 @@ export default function ResetPassword() {
                   value={form.confirm}
                   onChange={(e) => setForm({ ...form, confirm: e.target.value })}
                 />
-                {errors.confirm ? <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.confirm}</p> : null}
+                {errors.confirm ? <p className="field-error">{errors.confirm}</p> : null}
               </div>
               {errors.form ? (
-                <p className="rounded-xl bg-red-50 px-3 py-2 text-xs text-red-600 dark:bg-red-950 dark:text-red-300">{errors.form}</p>
+                <p className="field-error rounded-lg bg-red-50 px-3 py-2 dark:bg-red-950/60">{errors.form}</p>
               ) : null}
               <button type="submit" disabled={submitting} className="btn-primary w-full">
                 <KeyRound className="h-4 w-4" />

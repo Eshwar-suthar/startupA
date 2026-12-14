@@ -72,7 +72,7 @@ export default function Messages() {
                         active ? 'bg-orange-50/60 dark:bg-orange-950/40' : ''
                       }`}
                     >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-roz-orange to-roz-blue text-sm font-extrabold text-white">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-roz-blue text-sm font-extrabold text-white">
                         {(other?.name || '?').charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0 flex-1">
