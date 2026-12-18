@@ -17,6 +17,8 @@ import {
 import Logo from '../components/Logo.jsx'
 import ThemeToggle from '../components/ThemeToggle.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
+import LanguageToggle from '../components/LanguageToggle.jsx'
+import { useLanguage } from '../context/LanguageContext.jsx'
 
 const links = [
   { to: '/admin', icon: LayoutDashboard, label: 'डैशबोर्ड', end: true },
@@ -33,8 +35,22 @@ const links = [
 
 export default function AdminLayout() {
   const { user, logout } = useAuth()
+  const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
+
+  const links = [
+    { to: '/admin', icon: LayoutDashboard, label: t('dashboard'), end: true },
+    { to: '/admin/users', icon: Users, label: t('users') },
+    { to: '/admin/users?tab=workers', icon: HardHat, label: t('workers') },
+    { to: '/admin/users?tab=employers', icon: Building2, label: t('employers') },
+    { to: '/admin/jobs', icon: Briefcase, label: t('jobs') },
+    { to: '/admin/applications', icon: FileText, label: t('applications') },
+    { to: '/admin/bookings', icon: CalendarCheck, label: t('bookings') },
+    { to: '/admin/coin-requests', icon: Coins, label: t('coinRequests') },
+    { to: '/admin/categories', icon: Tags, label: t('categories') },
+    { to: '/admin/settings', icon: Settings, label: t('settings') },
+  ]
 
   function handleLogout() {
     logout()
@@ -117,6 +133,7 @@ export default function AdminLayout() {
             एडमिन पैनल · <span className="text-sm font-bold normal-case tracking-normal text-slate-900 dark:text-slate-100">{user?.name}</span>
           </h1>
           <div className="ml-auto flex items-center gap-2">
+            <LanguageToggle />
             <ThemeToggle />
           </div>
         </header>

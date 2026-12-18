@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
 
 const SPLASH_KEY = 'rozwork.opening.seen'
-const AUTO_CLOSE_MS = 2000
 const FADE_MS = 300
 
 function alreadySeen() {
@@ -27,10 +26,7 @@ export default function OpeningSplash() {
   const [photoFailed, setPhotoFailed] = useState(false)
 
   useEffect(() => {
-    if (!open) return undefined
-    markSeen()
-    const timer = setTimeout(() => setLeaving(true), AUTO_CLOSE_MS)
-    return () => clearTimeout(timer)
+    if (open) markSeen()
   }, [open])
 
   useEffect(() => {
@@ -60,10 +56,18 @@ export default function OpeningSplash() {
       aria-label="RozWork में स्वागत है"
     >
       <div
-        className={`card w-full max-w-sm p-7 text-center shadow-lift transition-[transform,opacity] duration-300 ${
+        className={`card relative w-full max-w-sm p-7 text-center shadow-lift transition-[transform,opacity] duration-300 ${
           leaving ? 'translate-y-2 opacity-0' : 'translate-y-0 opacity-100'
         }`}
       >
+        <button
+          type="button"
+          onClick={() => setLeaving(true)}
+          aria-label="स्वागत संदेश बंद करें"
+          className="icon-btn absolute right-3 top-3 h-8 w-8"
+        >
+          <X className="h-4 w-4" />
+        </button>
         <div className="mx-auto flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl bg-orange-100 dark:bg-orange-950/40">
           {photoFailed ? (
             <span className="text-3xl font-extrabold text-roz-orange">RW</span>

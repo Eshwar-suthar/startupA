@@ -1,4 +1,4 @@
-import { Router } from 'express';
+﻿import { Router } from 'express';
 import authRoutes from './auth.js';
 import categoryRoutes from './category.js';
 import jobRoutes from './job.js';
@@ -12,6 +12,7 @@ import reportRoutes from './report.js';
 import reviewRoutes from './review.js';
 import userRoutes from './user.js';
 import adminRoutes from './admin.js';
+import analyticsRoutes from './analytics.js';
 import { getStats } from '../controllers/statsController.js';
 
 const router = Router();
@@ -29,6 +30,7 @@ router.use('/reports', reportRoutes);
 router.use('/reviews', reviewRoutes);
 router.use('/users', userRoutes);
 router.use('/admin', adminRoutes);
+router.use('/analytics', analyticsRoutes);
 
 router.get('/stats', getStats);
 

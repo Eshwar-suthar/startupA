@@ -1,4 +1,4 @@
-import Wallet from '../models/Wallet.js';
+﻿import Wallet from '../models/Wallet.js';
 import Transaction from '../models/Transaction.js';
 import ApiError from '../utils/ApiError.js';
 
@@ -21,7 +21,7 @@ export const getWallet = async (userId) => getWalletDoc(userId);
 
 const assertCoins = (coins) => {
   if (!Number.isFinite(coins) || coins <= 0 || coins !== Math.floor(coins)) {
-    throw new ApiError(400, 'सिक्कों की संख्या सही नहीं है।');
+    throw new ApiError(400, 'à¤¸à¤¿à¤•à¥à¤•à¥‹à¤‚ à¤•à¥€ à¤¸à¤‚à¤–à¥à¤¯à¤¾ à¤¸à¤¹à¥€ à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆà¥¤');
   }
 };
 
@@ -59,7 +59,7 @@ const createRecord = async ({
 };
 
 /**
- * Credit coins into a user's wallet. Idempotent via uniqueKey — the same
+ * Credit coins into a user's wallet. Idempotent via uniqueKey â€” the same
  * payment/booking/... can never credit twice.
  */
 export const credit = async (
@@ -68,7 +68,7 @@ export const credit = async (
   { type = 'EARN', description = '', refType = '', refId = null, uniqueKey = null, session = null, status = 'completed' } = {}
 ) => {
   if (!uniqueKey) {
-    throw new ApiError(500, 'uniqueKey आवश्यक है।');
+    throw new ApiError(500, 'uniqueKey à¤†à¤µà¤¶à¥à¤¯à¤• à¤¹à¥ˆà¥¤');
   }
   assertCoins(coins);
 
@@ -113,7 +113,7 @@ export const debit = async (
   { type = 'USE', description = '', refType = '', refId = null, uniqueKey = null, session = null, status = 'completed' } = {}
 ) => {
   if (!uniqueKey) {
-    throw new ApiError(500, 'uniqueKey आवश्यक है।');
+    throw new ApiError(500, 'uniqueKey à¤†à¤µà¤¶à¥à¤¯à¤• à¤¹à¥ˆà¥¤');
   }
   assertCoins(coins);
 
@@ -126,7 +126,7 @@ export const debit = async (
 
   const wallet = await getWalletDoc(userId, session);
   if (wallet.balance < coins) {
-    throw new ApiError(400, 'आपके पास Apply करने के लिए पर्याप्त Coins नहीं हैं।');
+    throw new ApiError(400, 'à¤†à¤ªà¤•à¥‡ à¤ªà¤¾à¤¸ Apply à¤•à¤°à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤ªà¤°à¥à¤¯à¤¾à¤ªà¥à¤¤ Coins à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆà¤‚à¥¤');
   }
 
   const balanceBefore = wallet.balance;
@@ -164,13 +164,54 @@ export const refundApplyCoins = async (jobId, workerId) => {
   if (!Number.isFinite(coins) || coins <= 0) return null;
   return credit(workerKey, coins, {
     type: 'REFUND',
-    description: 'आवेदन वापसी पर RozCoins',
+    description: 'à¤†à¤µà¥‡à¤¦à¤¨ à¤µà¤¾à¤ªà¤¸à¥€ à¤ªà¤° RozCoins',
     refType: 'application',
     refId: jobKey,
     uniqueKey: `apply-refund-${jobKey}-${workerKey}`,
   });
 };
 
-const walletService = { credit, debit, getWallet, refundApplyCoins };
+/**
+ * Admin manual adjustment (add or deduct). Generates a uniqueKey per action
+ * so each admin adjustment is recorded once. Balance never goes below 0.
+ */
+export const adminAdjust = async (
+  userId,
+  { action, amount, reason = '', adminId = null }
+) => {
+  const coins = Number(amount);
+  if (!['add', 'deduct'].includes(action)) {
+    throw new ApiError(400, 'Action must be add or deduct');
+  }
+  assertCoins(coins);
+
+  const cleanReason = typeof reason === 'string' ? reason.trim().slice(0, 300) : '';
+  const uniqueKey = `admin-adjust-${userId}-${adminId || 'admin'}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+  if (action === 'add') {
+    return credit(userId, coins, {
+      type: 'ADMIN_ADJUSTMENT',
+      description: cleanReason || `Admin added ${coins} coins`,
+      refType: 'admin_adjustment',
+      refId: adminId,
+      uniqueKey,
+    });
+  }
+
+  // deduct
+  const wallet = await getWalletDoc(userId);
+  if (wallet.balance < coins) {
+    throw new ApiError(400, `Cannot deduct ${coins} coins. User balance is only ${wallet.balance}.`);
+  }
+  return debit(userId, coins, {
+    type: 'ADMIN_ADJUSTMENT',
+    description: cleanReason || `Admin deducted ${coins} coins`,
+    refType: 'admin_adjustment',
+    refId: adminId,
+    uniqueKey,
+  });
+};
+
+const walletService = { credit, debit, getWallet, refundApplyCoins, adminAdjust };
 
 export default walletService;

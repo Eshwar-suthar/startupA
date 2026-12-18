@@ -17,6 +17,8 @@ import Logo from '../components/Logo.jsx'
 import ThemeToggle from '../components/ThemeToggle.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useNotificationPolling } from '../hooks/useNotificationPolling.js'
+import LanguageToggle from '../components/LanguageToggle.jsx'
+import { useLanguage } from '../context/LanguageContext.jsx'
 
 function SidebarLink({ to, icon: Icon, label, badge, onClick }) {
   return (
@@ -44,6 +46,7 @@ function SidebarLink({ to, icon: Icon, label, badge, onClick }) {
 
 export default function DashboardLayout() {
   const { user, logout } = useAuth()
+  const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
   const role = user?.role
@@ -142,6 +145,7 @@ export default function DashboardLayout() {
             <span className="text-sm font-bold normal-case tracking-normal text-slate-900 dark:text-slate-100">{user?.name}</span>
           </h1>
           <div className="ml-auto flex items-center gap-2">
+            <LanguageToggle />
             <ThemeToggle />
           </div>
         </header>

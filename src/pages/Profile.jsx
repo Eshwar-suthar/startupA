@@ -15,6 +15,8 @@ import { updateOwnProfile } from '../services/users.js'
 import { myBookings } from '../services/bookings.js'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useToast } from '../context/ToastContext.jsx'
+import { useWalletBalance } from '../hooks/useWalletBalance.js'
+import { useLanguage } from '../context/LanguageContext.jsx'
 import { fieldError } from '../utils/validators.js'
 import { timeAgo } from '../utils/format.js'
 import { statusBadge } from '../utils/status.js'
@@ -27,6 +29,7 @@ export default function Profile() {
   const { showToast } = useToast()
   const isWorker = user?.role === 'worker'
   const isEmployer = user?.role === 'employer'
+  const { balance: coinBalance } = useWalletBalance(Boolean(user) && user?.role !== 'admin', user?._id)
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')

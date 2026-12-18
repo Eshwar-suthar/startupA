@@ -1,4 +1,4 @@
-import { apiRequest } from './api.js'
+﻿import { apiRequest } from './api.js'
 
 export function stats() {
   return apiRequest('/admin/stats')
@@ -62,4 +62,16 @@ export function getSettings() {
 
 export function updateSettings(payload) {
   return apiRequest('/admin/settings', { method: 'PUT', body: payload })
+}
+
+export function getAnalytics() {
+  return apiRequest('/admin/analytics')
+}
+
+export function getUserWallets(params) {
+  return apiRequest('/admin/wallets', { params })
+}
+
+export function adjustUserCoins(userId, payload) {
+  return apiRequest(`/admin/wallets/${userId}/adjust`, { method: 'POST', body: payload })
 }

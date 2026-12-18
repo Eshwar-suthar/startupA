@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+﻿import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { FullPageSpinner } from './components/Spinner.jsx'
 import Toast from './components/Toast.jsx'
@@ -7,6 +7,7 @@ import ProtectedRoute from './components/ProtectedRoute.jsx'
 import PublicLayout from './layouts/PublicLayout.jsx'
 import DashboardLayout from './layouts/DashboardLayout.jsx'
 import AdminLayout from './layouts/AdminLayout.jsx'
+import useVisitTracker from './hooks/useVisitTracker.js'
 
 const Home = lazy(() => import('./pages/Home.jsx'))
 const Jobs = lazy(() => import('./pages/Jobs.jsx'))
@@ -50,6 +51,7 @@ const AdminSettings = lazy(() => import('./pages/admin/AdminSettings.jsx'))
 const withSuspense = (el) => <Suspense fallback={<FullPageSpinner />}>{el}</Suspense>
 
 export default function App() {
+  useVisitTracker()
   return (
     <>
       <OpeningSplash />

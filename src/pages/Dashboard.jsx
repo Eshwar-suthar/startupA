@@ -13,6 +13,7 @@ import {
 import { getJobs, myJobs, myApplications } from '../services/jobs.js'
 import { myBookings } from '../services/bookings.js'
 import { getNotifications } from '../services/notifications.js'
+import { getWallet } from '../services/wallet.js'
 import { formatINR, timeAgo } from '../utils/format.js'
 import { statusBadge } from '../utils/status.js'
 import StatCard from '../components/StatCard.jsx'
@@ -20,6 +21,7 @@ import { RowSkeleton } from '../components/Skeleton.jsx'
 import ErrorState from '../components/ErrorState.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
+import { useLanguage } from '../context/LanguageContext.jsx'
 
 export default function Dashboard() {
   const { user } = useAuth()
@@ -31,6 +33,7 @@ export default function Dashboard() {
   const [recent, setRecent] = useState([])
   const [recentType, setRecentType] = useState('jobs')
   const [notifications, setNotifications] = useState([])
+  const [coinBalance, setCoinBalance] = useState(null)
 
   function load() {
     setLoading(true)
@@ -106,7 +109,8 @@ export default function Dashboard() {
     { icon: CalendarCheck, label: 'सक्रिय बुकिंग्स', value: stats.activeBookings, accent: 'green' },
   ]
 
-  const statCards = isEmployer ? employerStats : workerStats
+  const coinCard = { icon: Coins, label: t('coinBalance'), value: coinBalance, accent: 'amber', to: '/coins' }
+  const statCards = isEmployer ? [...employerStats, coinCard] : [...workerStats, coinCard]
 
   return (
     <div className="space-y-6">
